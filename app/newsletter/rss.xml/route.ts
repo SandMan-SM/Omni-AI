@@ -68,7 +68,7 @@ export async function GET() {
     publishedNewsletterOnly(
       supabase
         .from("newsletter_posts")
-        .select("slug, subject, intro, keywords, published_at, created_at, tier"),
+        .select("slug, subject, intro, keywords, published_at, created_at, tier, send_feedback"),
     )
       .order("published_at", { ascending: false })
       .limit(50),
@@ -84,6 +84,7 @@ export async function GET() {
       published_at?: string | null;
       created_at?: string | null;
       tier?: string | null;
+      send_feedback?: string | null;
     }> | null;
     error?: unknown;
   } | null;
@@ -118,6 +119,8 @@ export async function GET() {
       const tierCategory = isLegacyEssay ? "Perspective" : p.tier === "premium" ? "Premium" : "Free";
       const authorMarkup = isLegacyEssay
         ? "<dc:creator>Sitani Mafi</dc:creator>"
+        : "send_feedback" in p && p.send_feedback === "ais-editorial/v2"
+        ? "<dc:creator>AIS Interlinked</dc:creator>"
         : "<author>alfred@omnileadsagi.com (Alfred Belvedere)</author>\n      <dc:creator>Alfred Belvedere</dc:creator>";
       // <author> uses the RSS 2.0 canonical format: "email (Name)".
       // <dc:creator> duplicates the author name without the email for
@@ -173,7 +176,7 @@ export async function GET() {
   <channel>
     <title>Interlinked — Omni AI Newsletter</title>
     <link>${siteUrl}/newsletter</link>
-    <description>Daily AI strategy, intelligence, and signals from Omni AI. Built for operators running autonomous lead-gen systems.</description>
+    <description>What AI teams tried, what they measured, and what the results mean for your work.</description>
     <language>en-us</language>
     <copyright>© ${copyrightYear} Omni Leads LLC. All rights reserved.</copyright>
     <managingEditor>alfred@omnileadsagi.com (Alfred Belvedere)</managingEditor>

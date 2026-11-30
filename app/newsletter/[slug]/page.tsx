@@ -16,6 +16,7 @@ import { Footer } from "@/components/footer";
 import { FeaturedBusinessCard } from "@/components/newsletter/FeaturedBusinessCard";
 import { NewsletterStarCredit } from "@/components/newsletter/NewsletterStarCredit";
 import { NewsletterSourceText } from "@/components/newsletter/source-text";
+import { InterlinkedStoryBody } from "@/components/newsletter/interlinked-story-body";
 import { generalNewsSections } from "@/lib/newsletter-source-links";
 import { getShoutoutForSlug } from "@/lib/newsletter-shoutouts";
 import { SponsorBanner } from "@/components/sponsor/SponsorBanner";
@@ -477,6 +478,7 @@ async function NewsletterIssue({
   const isDailyInterlinked =
     /^interlinked-(?:free|premium)-\d{4}-\d{2}-\d{2}$/.test(slug) &&
     tags.some((tag) => tag.toLowerCase() === "ais interlinked");
+  const reported = isDailyInterlinked && "send_feedback" in post && post.send_feedback === "ais-editorial/v2";
   const hasSourceCitations = isGeneralNews || isDailyInterlinked;
   // Featured-business shoutout — only fires for free posts whose slug
   // prefix matches a registered partner (prime_iv-, ltb-, leifson-, …).
@@ -500,12 +502,12 @@ async function NewsletterIssue({
   const subscribePrompt = (
     <section aria-labelledby="issue-subscribe-title" className="my-12 border-y border-white/20 py-10">
       <h2 id="issue-subscribe-title" className="font-serif text-3xl text-white">
-        You made it to the last line.
+        {reported ? "Get the next issue by email" : "You made it to the last line."}
       </h2>
-      <p className="mb-5 mt-3 text-gray-300">
+      {!reported && <p className="mt-3 text-gray-300">
         The next issue may never cross your feed. Get it in your inbox.
-      </p>
-      <Link href="/reader" className="inline-flex min-h-11 items-center rounded-lg bg-stone-100 px-5 font-semibold text-stone-950">
+      </p>}
+      <Link href="/reader" className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-stone-100 px-5 font-semibold text-stone-950">
         Subscribe to Interlinked
       </Link>
     </section>
@@ -608,7 +610,7 @@ async function NewsletterIssue({
                 anchor LLMs use when asked "who wrote this?". Links to /about
                 so the attribution resolves to a real Person entity. */}
             <p className="mt-4 text-sm text-gray-200 drop-shadow-md">
-              {isGeneralNews ? "By Omni AI Editorial" : <>By{" "}
+              {reported ? "By AIS Interlinked" : isGeneralNews ? "By Omni AI Editorial" : <>By{" "}
               <Link
                 href="/about"
                 className="text-white underline underline-offset-2 decoration-white/30 transition-colors hover:decoration-white/70"
@@ -698,7 +700,15 @@ async function NewsletterIssue({
             visual output: an evenly-spaced stack of paragraphs. The
             `heading` field stays in the DB for schema/metadata use (e.g.
             future RSS titles) but stays invisible on the page. */}
-        {isGeneralNews ? (
+        {reported ? (
+          <InterlinkedStoryBody
+            insights={post.insights}
+            powerMove={powerMoveText}
+            closing={"closing" in post ? renderText(post.closing) : ""}
+            analysis={isPremium && "exclusive_insight" in post ? renderText(post.exclusive_insight) : ""}
+            recommendation={isPremium && "ai_recommendation" in post ? renderText(post.ai_recommendation) : ""}
+          />
+        ) : isGeneralNews ? (
           <div className="mb-10 space-y-8">
             {newsSections.map((section, index) => (
               <section key={index} className="space-y-4">
@@ -732,7 +742,7 @@ async function NewsletterIssue({
         )}
 
         {/* Power Move */}
-        {powerMoveText && (
+        {!reported && powerMoveText && (
           <div className="mb-10">
             <p className={`text-xs font-bold uppercase tracking-widest mb-4 ${isPremium ? "text-amber-400" : "text-purple-400"}`}>
               Power Move

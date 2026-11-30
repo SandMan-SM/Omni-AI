@@ -10,6 +10,8 @@ export type EditorialEmailIssue = {
   intro: string | null;
   insights: unknown;
   power_move: string | null;
+  closing?: string | null;
+  send_feedback?: string | null;
 };
 
 export function interlinkedIssueUrl(slug: string) {
@@ -36,12 +38,8 @@ function paragraph(value: string) {
   return `<p style="margin:0 0 13px;font-size:16px;line-height:1.65;color:${THEME.text};">${html(value)}</p>`;
 }
 
-export function renderInterlinkedEditorialEmail(issue: EditorialEmailIssue, unsubscribeUrl: string) {
-  const subject = text(issue.subject);
-  const intro = text(issue.intro);
+function renderLegacyLesson(issue: EditorialEmailIssue) {
   const move = text(issue.power_move);
-  const issueUrl = interlinkedIssueUrl(issue.free_slug);
-  const subscribeUrl = `${interlinkedSite}/reader`;
   const sources = new Map<string, { label: string; context: string }>();
   const exercise: string[] = [];
   const entries = Array.isArray(issue.insights) ? issue.insights : [];
@@ -67,22 +65,16 @@ export function renderInterlinkedEditorialEmail(issue: EditorialEmailIssue, unsu
   }
 
   const [audience, ...steps] = exercise.slice(0, 4);
-  if (!subject || !audience || steps.length !== 3) throw new Error("Interlinked issue has no complete lesson");
+  if (!audience || steps.length !== 3) throw new Error("Interlinked issue has no complete lesson");
   const sourceLines = Array.from(sources).slice(0, 3);
   const copy = [
-    subject, intro,
     "Try it today", audience,
     ...steps.map((step, index) => `${index + 1}. ${step}`),
     move,
     ...(sourceLines.length ? ["Primary sources", ...sourceLines.map(([url, source]) => `${source.context} ${source.label}: ${url}`.trim())] : []),
-    `Read the issue: ${issueUrl}`,
-    `Forwarded this email? Get the next issue: ${subscribeUrl}`,
-    `Unsubscribe: ${unsubscribeUrl}`,
   ].filter(Boolean).join("\n\n");
 
   const body = [
-    header({ eyebrow: "AIS Interlinked", title: subject, accent: "purple" }),
-    ...(intro ? [section(paragraph(intro))] : []),
     sectionHeading("Try it today", "purple"),
     section(paragraph(audience) +
       `<ol style="margin:0 0 16px;padding-left:22px;color:${THEME.text};line-height:1.65;">${steps.map(step => `<li style="margin-bottom:8px;">${html(step)}</li>`).join("")}</ol>` +
@@ -92,6 +84,64 @@ export function renderInterlinkedEditorialEmail(issue: EditorialEmailIssue, unsu
       section(sourceLines.map(([url, source]) =>
         `<p style="margin:0 0 14px;color:${THEME.text};line-height:1.65;">${html(source.context)} ${link(source.label, url)}</p>`).join("")),
     ] : []),
+  ].join("");
+  return { body, copy };
+}
+
+function renderReportedParagraph(value: string) {
+  const parts = newsletterSourceLinks(value);
+  const plain = (part: (typeof parts)[number]) => part.text.replace(/[\u0000-\u001f\u007f]/g, " ");
+  let citations = 0;
+  const markup: string[] = [];
+  const copy: string[] = [];
+  for (const part of parts) {
+    if (part.href && isEditorialSourceUrl(part.href)) {
+      markup.push(link(plain(part), part.href));
+      copy.push(`${plain(part)} (${part.href})`);
+      citations++;
+    } else {
+      if (part.href || /\]\(/.test(part.text)) throw new Error("Interlinked issue contains an invalid citation");
+      markup.push(html(plain(part)));
+      copy.push(plain(part));
+    }
+  }
+  return { markup: markup.join(""), copy: copy.join(""), citations };
+}
+
+function renderReportedEdition(issue: EditorialEmailIssue) {
+  const insights = Array.isArray(issue.insights) ? issue.insights : [];
+  if (!issue.intro?.trim() || !insights.length || insights.some(value => typeof value !== "string" || !value.trim())) {
+    throw new Error("Interlinked issue has no reported story");
+  }
+  const paragraphs = [issue.intro, ...insights, issue.power_move, issue.closing]
+    .filter((value): value is string => typeof value === "string" && Boolean(value.trim()))
+    .map(renderReportedParagraph);
+  if (!paragraphs.some(paragraph => paragraph.citations)) throw new Error("Interlinked issue has no editorial source");
+  return {
+    body: section(paragraphs.map(paragraph =>
+      `<p style="margin:0 0 13px;font-size:16px;line-height:1.65;color:${THEME.text};">${paragraph.markup}</p>`).join("")),
+    copy: paragraphs.map(paragraph => paragraph.copy).join("\n\n"),
+  };
+}
+
+export function renderInterlinkedEditorialEmail(issue: EditorialEmailIssue, unsubscribeUrl: string) {
+  const subject = text(issue.subject);
+  if (!subject) throw new Error("Interlinked issue has no subject");
+  const intro = text(issue.intro);
+  const reported = issue.send_feedback === "ais-editorial/v2";
+  const edition = reported ? renderReportedEdition(issue) : renderLegacyLesson(issue);
+  const issueUrl = interlinkedIssueUrl(issue.free_slug);
+  const subscribeUrl = `${interlinkedSite}/reader`;
+  const copy = [
+    subject, ...(!reported && intro ? [intro] : []), edition.copy,
+    `Read the issue: ${issueUrl}`,
+    `Forwarded this email? Get the next issue: ${subscribeUrl}`,
+    `Unsubscribe: ${unsubscribeUrl}`,
+  ].join("\n\n");
+  const body = [
+    header({ eyebrow: "AIS Interlinked", title: subject, accent: "purple" }),
+    ...(!reported && intro ? [section(paragraph(intro))] : []),
+    edition.body,
     section(`<p style="margin:0 0 12px;">${link("Read the issue", issueUrl)}</p><p style="margin:0;color:${THEME.text};">Forwarded this email? ${link("Get the next issue", subscribeUrl)}</p>`),
     footer({ tagline: "AIS Interlinked", links: [{ label: "Unsubscribe", href: unsubscribeUrl }] }),
   ].join("");

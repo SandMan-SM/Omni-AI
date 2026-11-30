@@ -1,5 +1,10 @@
+import { createHash } from "node:crypto";
+import type { Pool } from "pg";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { editorialUsefulness, practiceForSource, writePractice } from "./interlinked-editorial";
+import { parse, type HTMLElement } from "node-html-parser";
+import { newsletterSourceLinks } from "../newsletter-source-links";
+import { editorialUsefulness, writeEdition, type EditorRequest, type SourcePacket } from "./interlinked-editorial";
+import { interlinkedDatabase } from "./interlinked-audience";
 
 type Feed = { name: string; url: string; hosts: readonly string[] };
 type Story = { publisher: string; title: string; description: string; url: string; published: Date; hosts: readonly string[] };
@@ -57,16 +62,17 @@ export function parseInterlinkedFeed(xml: string, feed: Feed, now: Date): Story[
   });
 }
 
-async function sourceRequest(url: string, hosts: readonly string[], method = "GET") {
+async function sourceRequest(url: string, hosts: readonly string[]) {
   const signal = AbortSignal.timeout(6500);
   for (let redirects = 0; redirects < 3; redirects++) {
     const target = allowedUrl(url, hosts);
     if (!target) throw new Error("Source left the approved host");
     const response = await fetch(target, {
-      method, redirect: "manual", signal, cache: "no-store",
+      redirect: "manual", signal, cache: "no-store",
       headers: { "User-Agent": "InterlinkedEditorial/1.0" },
     });
-    if (response.ok) return response;
+    if (response.ok) return { response, url: target.toString() };
+    await response.body?.cancel();
     const location = response.headers.get("location");
     if (response.status < 300 || response.status > 399 || !location) break;
     url = new URL(location, target).toString();
@@ -74,9 +80,9 @@ async function sourceRequest(url: string, hosts: readonly string[], method = "GE
   throw new Error("Official source was unavailable");
 }
 
-async function boundedFeedText(response: Response) {
+async function boundedText(response: Response) {
   const reader = response.body?.getReader();
-  if (!reader) throw new Error("Official feed returned no body");
+  if (!reader) throw new Error("Official source returned no body");
   const decoder = new TextDecoder();
   let result = "";
   let bytes = 0;
@@ -85,7 +91,7 @@ async function boundedFeedText(response: Response) {
       const { done, value } = await reader.read();
       if (done) return result + decoder.decode();
       bytes += value.byteLength;
-      if (bytes > 2_000_000) throw new Error("Official feed exceeded the size limit");
+      if (bytes > 2_000_000) throw new Error("Official source exceeded the size limit");
       result += decoder.decode(value, { stream: true });
     }
   } finally {
@@ -102,109 +108,316 @@ function sameTopic(a: string, b: string) {
   return overlap >= 3 && overlap / Math.max(left.size, right.size) >= 0.7;
 }
 
-async function gatherStories(now: Date, used: ReadonlySet<string>, recentTitles: readonly string[]) {
-  const results = await Promise.allSettled(feeds.map(async (feed) => {
-    const response = await sourceRequest(feed.url, feed.hosts);
-    return parseInterlinkedFeed(await boundedFeedText(response), feed, now);
+function sourceKey(value: string) {
+  const url = new URL(value);
+  url.hash = "";
+  for (const key of Array.from(url.searchParams.keys())) if (key.startsWith("utm_")) url.searchParams.delete(key);
+  return url.toString().replace(/\/$/, "");
+}
+
+function citationUrls(insights: unknown) {
+  if (!Array.isArray(insights)) return [];
+  return insights.flatMap(entry => typeof entry === "string" ? newsletterSourceLinks(entry) : [])
+    .flatMap(part => part.href && isEditorialSourceUrl(part.href) ? [part.href] : []);
+}
+
+async function gatherCandidates(now: Date, used: ReadonlySet<string>, recentTitles: readonly string[], peerSource?: string) {
+  const results = await Promise.allSettled(feeds.map(async feed => {
+    const { response } = await sourceRequest(feed.url, feed.hosts);
+    return parseInterlinkedFeed(await boundedText(response), feed, now);
   }));
-  const priority = (story: Story) => editorialUsefulness(story) - (now.getTime() - story.published.getTime()) / 86400000;
-  const candidates = results.flatMap(result => result.status === "fulfilled" ? result.value : [])
-    .sort((a, b) => priority(b) - priority(a));
-  const seen = new Set<string>(recentTitles);
-  const tried = new Map<string, number>();
-  const selected = candidates.filter(story => {
-    const count = tried.get(story.publisher) ?? 0;
-    if (count >= 3 || used.has(story.url) || Array.from(seen).some(title => title === story.title || sameTopic(title, story.title))) return false;
-    tried.set(story.publisher, count + 1);
-    seen.add(story.title);
-    return true;
+  if (results.every(result => result.status === "rejected")) throw new Error("All Interlinked editorial feeds were unavailable");
+
+  const ranked = results.flatMap(result => result.status === "fulfilled" ? result.value : [])
+    .flatMap(story => {
+      const usefulness = editorialUsefulness(story);
+      const ageInDays = (now.getTime() - story.published.getTime()) / 86400000;
+      return usefulness > 0 ? [{ story, priority: usefulness * 3 - ageInDays }] : [];
+    })
+    .sort((a, b) => b.priority - a.priority);
+
+  const counts = new Map<string, number>();
+  const titles = [...recentTitles];
+  return ranked.flatMap(({ story }) => {
+    if (peerSource ? sourceKey(story.url) !== sourceKey(peerSource) : used.has(sourceKey(story.url))) return [];
+    const count = counts.get(story.publisher) || 0;
+    if (count >= 3 || titles.some(title => title === story.title || sameTopic(title, story.title))) return [];
+    counts.set(story.publisher, count + 1);
+    titles.push(story.title);
+    return [story];
   });
-  const checked = await Promise.allSettled(selected.map(async story => {
-    await sourceRequest(story.url, story.hosts, "HEAD");
-    return story;
-  }));
-  const publishers = new Set<string>();
-  return checked.flatMap(result => {
-    if (result.status !== "fulfilled" || publishers.has(result.value.publisher)) return [];
-    publishers.add(result.value.publisher);
-    return [result.value];
-  }).slice(0, 3);
 }
 
-const reference = (story: Story) => `[${story.publisher} · ${story.published.toISOString().slice(0, 10)}](${story.url})`;
-
-function sourceNote(story: Story) {
-  const excerpt = story.description.split(/\s+/).slice(0, 16).join(" ");
-  return `${story.title.replace(/[\[\]]/g, "")}. ${excerpt ? `The source describes it as “${excerpt.replace(/[\[\]]/g, "").replace(/[.!?]$/, "")}…”. ` : ""}${reference(story)}`;
+function byline(document: HTMLElement, title: string, pageUrl: URL) {
+  const validName = (name: unknown): name is string => typeof name === "string" && name.trim().length >= 2 &&
+    name.length <= 80 && !/[<>\[\]{}\r\n]|https?:/i.test(name);
+  const authors = new Set<string>();
+  for (const script of document.querySelectorAll('script[type="application/ld+json"]')) {
+    try {
+      const data = JSON.parse(script.rawText);
+      const records = Array.isArray(data) ? data : data?.["@graph"] || [data];
+      for (const record of records) {
+        if (!/^(?:Article|NewsArticle|BlogPosting|SocialMediaPosting|TechArticle|Report)$/.test(record?.["@type"])) continue;
+        if (record.url !== pageUrl.href && record["@id"] !== pageUrl.href && record.headline !== title) continue;
+        const names = Array.isArray(record.author) ? record.author : [record.author];
+        for (const author of names) {
+          const name = typeof author === "string" ? author : author?.name;
+          if (validName(name)) authors.add(name.trim());
+        }
+      }
+    } catch { /* Unsupported or unrelated structured data does not establish authorship. */ }
+  }
+  if (!authors.size) {
+    const name = document.querySelector('meta[name="author"]')?.getAttribute("content");
+    if (validName(name)) authors.add(name.trim());
+  }
+  // A Hugging Face community post has an account namespace; require a matching profile in the article's own byline.
+  const account = pageUrl.hostname === "huggingface.co" && /^\/blog\/([a-zA-Z0-9_-]+)\/[^/]+\/?$/.exec(pageUrl.pathname)?.[1];
+  const blog = account && document.querySelector(".blog-content");
+  const heading = blog && blog.querySelector("h1");
+  const firstParagraph = blog && blog.querySelector("p");
+  const profile = account && blog && heading && firstParagraph && blog.querySelectorAll(`a[href="/${account}"][title]`)
+    .find(link => link.range[0] >= heading.range[1] && link.range[0] < firstParagraph.range[0]);
+  const name = profile && profile.getAttribute("title");
+  return { authors: Array.from(authors).slice(0, 12), contributor: validName(name) ? name.trim() : undefined };
 }
 
-async function recentEditorialSignals(supabase: SupabaseClient, now: Date) {
-  const { data, error } = await supabase.from("newsletter_posts").select("subject,insights,send_feedback")
-    .like("slug", "interlinked-free-%").eq("status", "published").not("published_at", "is", null)
+function representativePassages(paragraphs: string[]) {
+  // Sample across the full article. Within each interval prefer methods and qualifications to transitional prose.
+  const describesMethod = /\b(?:limitation|caveat|baseline|held.out|synthetic|methodology|sample size|evaluated|restricted to)\b/i;
+  for (let count = Math.min(28, paragraphs.length); count >= 2; count--) {
+    const selected = Array.from({ length: count }, (_, index) => {
+      const interval = paragraphs.slice(Math.floor(index * paragraphs.length / count), Math.floor((index + 1) * paragraphs.length / count));
+      return index === 0 ? interval[0] : interval.find(value => describesMethod.test(value)) || interval[interval.length - 1];
+    });
+    const characters = selected.reduce((sum, value) => sum + value.length, 0);
+    if (characters <= 12_000) return characters >= 250 ? selected : [];
+  }
+  return [];
+}
+
+export function articleDetails(html: string, expectedTitle: string, url: string) {
+  const document = parse(html);
+  const credit = byline(document, expectedTitle, new URL(url));
+  const headings = [
+    document.querySelector('meta[property="og:title"]')?.getAttribute("content"),
+    document.querySelector("h1")?.text,
+    document.querySelector("title")?.text,
+  ];
+  if (!headings.some(heading => heading && (heading.trim().toLowerCase() === expectedTitle.trim().toLowerCase() ||
+    sameTopic(heading, expectedTitle)))) return { ...credit, evidence: [] };
+  for (const element of document.querySelectorAll("nav, aside, footer, form, script, style, noscript, [hidden], [aria-hidden=true], [role=navigation]")) {
+    element.remove();
+  }
+  const body = document.querySelector("[itemprop=articleBody], .blog-content") || document.querySelector("article") || document.querySelector("main, [role=main]");
+  const evidence = new Set<string>();
+  for (const paragraph of body?.querySelectorAll("p, li") || []) {
+    const text = paragraph.text.replace(/\s+/g, " ").trim();
+    if (text.length < 60 || text.length > 1800 || paragraph.querySelector("p, li")) continue;
+    if (/\b(?:accept cookies|cookie preferences|subscribe to our newsletter|sign up for our newsletter|all rights reserved)\b/i.test(text)) continue;
+    const linkLength = paragraph.querySelectorAll("a").reduce((sum, link) => sum + link.text.length, 0);
+    if (linkLength <= text.length / 2) evidence.add(text);
+  }
+  return { ...credit, evidence: representativePassages(Array.from(evidence)) };
+}
+
+async function readArticle(story: Story): Promise<SourcePacket | null> {
+  const { response, url } = await sourceRequest(story.url, story.hosts);
+  if (!/^(?:text\/html|application\/xhtml\+xml)\b/i.test(response.headers.get("content-type") || "")) {
+    await response.body?.cancel();
+    return null;
+  }
+  const details = articleDetails(await boundedText(response), story.title, url);
+  return details.evidence.length ? { ...story, url, ...details } : null;
+}
+
+function previousParagraphs(row: { intro?: unknown; power_move?: unknown }) {
+  return [row.intro, row.power_move].flatMap(value => typeof value === "string"
+    ? [newsletterSourceLinks(value).filter(part => !part.href).map(part => part.text).join("").trim()]
+    : []).filter(Boolean);
+}
+
+async function recentEditorialSignals(supabase: SupabaseClient, now: Date, today: string) {
+  const { data, error } = await supabase.from("newsletter_posts").select("slug,subject,insights,intro,power_move")
+    .or("slug.like.interlinked-free-%,slug.like.interlinked-premium-%").eq("status", "published")
     .gte("published_at", new Date(now.getTime() - 14 * 86400000).toISOString())
-    .order("published_at", { ascending: false }).limit(16);
+    .order("published_at", { ascending: false }).limit(40).abortSignal(AbortSignal.timeout(6500));
   if (error) throw new Error("Recent Interlinked source history unavailable");
-  const previous = data || [];
+  const previous = (data || []).filter(row => !row.slug.endsWith(today));
   return {
-    links: new Set(previous.flatMap(row => Array.isArray(row.insights) ? row.insights : [])
-      .flatMap((item: unknown) => typeof item === "string" ? Array.from(item.matchAll(/\]\((https:\/\/[^\s)]+)\)/g), match => match[1]) : [])),
+    links: new Set(previous.flatMap(row => citationUrls(row.insights)).map(sourceKey)),
     titles: previous.map(row => String(row.subject || "")),
-    practices: new Set(previous.slice(0, 6).flatMap(row =>
-      typeof row.send_feedback === "string" && row.send_feedback.startsWith("ais-editorial/v1/")
-        ? [row.send_feedback.slice("ais-editorial/v1/".length)] : [])),
+    paragraphs: previous.flatMap(previousParagraphs),
   };
+}
+
+async function prepareEdition(candidates: readonly Story[], used: ReadonlySet<string>, recentTitles: readonly string[], latestAttempt: number, pastParagraphs: readonly string[], writer?: EditorRequest) {
+  let attempts = 0;
+  for (let offset = 0; offset < candidates.length && attempts < 3 && Date.now() < latestAttempt; offset += 3) {
+    const articles = await Promise.allSettled(candidates.slice(offset, offset + 3).map(readArticle));
+    for (const result of articles) {
+      if (result.status !== "fulfilled" || !result.value || used.has(sourceKey(result.value.url))) continue;
+      const article = result.value;
+      // Reserve enough time for verification and database readback before starting another candidate.
+      if (Date.now() >= latestAttempt) throw new Error("Interlinked editorial verification needs a fresh cron attempt");
+      attempts++;
+      const copy = await writeEdition(article, recentTitles, writer, pastParagraphs);
+      if (copy) return { article, copy };
+      if (attempts === 3) break;
+    }
+  }
+  throw new Error(attempts ? "Interlinked could not produce a supported edition from the available articles" :
+    "No fresh, unused Interlinked article with a readable body qualified for publication");
+}
+
+const publishedMarker = "ais-editorial/v2";
+const readyPrefix = publishedMarker + "/ready/";
+const copyColumns = [
+  "slug", "tier", "subject", "intro", "insights", "power_move", "closing", "exclusive_insight", "ai_recommendation",
+  "keywords", "quote", "offer", "day_type", "business_id",
+] as const;
+const issueColumns = [...copyColumns, "status", "published_at", "send_feedback"].join(",");
+
+type StoredRow = Record<string, unknown> & { slug: string; subject: string; status: string; published_at: string | null };
+
+function pairMarker(rows: readonly StoredRow[]) {
+  const ordered = [...rows].sort((a, b) => a.slug.localeCompare(b.slug));
+  const copy = ordered.map(row => copyColumns.map(key => row[key] ?? null));
+  return readyPrefix + createHash("sha256").update(JSON.stringify(copy)).digest("hex");
+}
+
+function issueSlugs(day: string) {
+  return [`interlinked-free-${day}`, `interlinked-premium-${day}`];
+}
+
+function publishedPair(rows: readonly StoredRow[]) {
+  return rows.length === 2 && rows.every(row => row.status === "published" && row.published_at);
+}
+
+function requireReadyPair(rows: readonly StoredRow[], day: string) {
+  const marker = pairMarker(rows);
+  const complete = ["free", "premium"].every(tier => rows.some(row =>
+    row.slug === `interlinked-${tier}-${day}` && row.tier === tier &&
+    row.status === "draft" && row.published_at === null && row.send_feedback === marker));
+  if (rows.length !== 2 || !complete) throw new Error("An editorial draft is incomplete or changed; the reviewed Interlinked pair cannot be published");
+  return marker;
+}
+
+async function lookupDay(supabase: SupabaseClient, day: string): Promise<StoredRow[]> {
+  const { data, error } = await supabase.from("newsletter_posts")
+    .select(issueColumns).in("slug", issueSlugs(day)).abortSignal(AbortSignal.timeout(6500));
+  if (error) throw new Error("Today's Interlinked issue lookup failed");
+  return (data || []) as unknown as StoredRow[];
+}
+
+async function editionRows(supabase: SupabaseClient, now: Date, latestAttempt: number, writer?: EditorRequest, peer?: StoredRow) {
+  const day = now.toISOString().slice(0, 10);
+  const peerSource = peer && citationUrls(peer.insights)[0];
+  if (peer && !peerSource) throw new Error("The published half of today's Interlinked issue has no source for its companion");
+  const recent = await recentEditorialSignals(supabase, now, day);
+  const candidates = await gatherCandidates(now, recent.links, recent.titles, peerSource);
+  const previousSubjects = peer ? [peer.subject, ...recent.titles] : recent.titles;
+  const pastParagraphs = peer ? [...previousParagraphs({ intro: peer.intro, power_move: peer.power_move }), ...recent.paragraphs] : recent.paragraphs;
+  const { article, copy } = await prepareEdition(candidates, recent.links, previousSubjects, latestAttempt, pastParagraphs, writer);
+  const author = article.contributor || article.authors?.[0];
+  const authorLabel = !article.contributor && (article.authors?.length || 0) > 1 ? author + " and colleagues" : author;
+  const credit = authorLabel && authorLabel.toLowerCase() !== article.publisher.toLowerCase() ? `${authorLabel} on ${article.publisher}` : article.publisher;
+  const citation = `[${credit} · ${article.published.toISOString().slice(0, 10)}](${article.url})`;
+
+  return (["free", "premium"] as const).map(tier => {
+    const issue = copy[tier];
+    return {
+      ...issue, slug: `interlinked-${tier}-${day}`, tier,
+      insights: [`${issue.insights[0]} ${citation}`, ...issue.insights.slice(1)],
+      keywords: ["AIS Interlinked", "applied AI", article.publisher],
+      send_feedback: publishedMarker,
+      status: "published",
+      published_at: now.toISOString(),
+    };
+  });
+}
+
+async function insertRows(supabase: SupabaseClient, rows: StoredRow[]) {
+  // New pairs are inserted in one statement. Concurrent writers never overwrite a row they did not author.
+  const { error } = await supabase.from("newsletter_posts").insert(rows).abortSignal(AbortSignal.timeout(6500));
+  if (error && error.code !== "23505") throw new Error("Interlinked edition insert failed");
+  return !error;
+}
+
+type StageResult = {
+  day: string;
+  status: "preview" | "staged" | "already-staged" | "published";
+  rows: StoredRow[];
+};
+
+export async function stageInterlinkedEdition(supabase: SupabaseClient, now: Date, writer: EditorRequest, options: { checkOnly?: boolean } = {}): Promise<StageResult> {
+  const day = now.toISOString().slice(0, 10);
+  const existing = await lookupDay(supabase, day);
+  if (publishedPair(existing)) return { day, status: "published", rows: [] };
+  if (existing.length) {
+    requireReadyPair(existing, day);
+    return { day, status: "already-staged", rows: [] };
+  }
+  const draft = (await editionRows(supabase, now, Date.now() + 15 * 60_000, writer)).map(row => ({
+    ...row, status: "draft", published_at: null,
+  }));
+  const marker = pairMarker(draft);
+  const rows = draft.map(row => ({ ...row, send_feedback: marker }));
+  if (options.checkOnly) return { day, status: "preview", rows };
+  const inserted = await insertRows(supabase, rows);
+  const stored = await lookupDay(supabase, day);
+  if (publishedPair(stored)) return { day, status: "published", rows: [] };
+  const storedMarker = requireReadyPair(stored, day);
+  if (inserted && storedMarker !== marker) throw new Error("Interlinked staged content did not match its readback");
+  return { day, status: inserted ? "staged" : "already-staged", rows: [] };
+}
+
+export async function promoteInterlinkedDraftPair(now: Date, expectedMarker: string, pool: Pool = interlinkedDatabase()) {
+  const day = now.toISOString().slice(0, 10);
+  const slugs = issueSlugs(day);
+  const client = await pool.connect();
+  try {
+    await client.query("begin");
+    // Both the digest check and publication happen under the two row locks, in a consistent order.
+    const { rows } = await client.query<StoredRow>(
+      `select ${issueColumns} from public.newsletter_posts where slug = any($1::text[]) order by slug for update`, [slugs]);
+    if (publishedPair(rows)) {
+      await client.query("commit");
+      return false;
+    }
+    const marker = requireReadyPair(rows, day);
+    if (marker !== expectedMarker) throw new Error("The staged Interlinked edition changed during release");
+    const update = await client.query(
+      `update public.newsletter_posts set status = 'published', published_at = $2, send_feedback = $3
+       where slug = any($1::text[]) and status = 'draft' and published_at is null and send_feedback = $4 returning slug`,
+      [slugs, now.toISOString(), publishedMarker, marker]);
+    if (update.rowCount !== 2) throw new Error("Both Interlinked drafts must be released together");
+    await client.query("commit");
+    return true;
+  } catch (error) {
+    await client.query("rollback").catch(() => undefined);
+    throw error;
+  } finally {
+    client.release();
+  }
 }
 
 export async function publishInterlinkedEdition(supabase: SupabaseClient, now = new Date()) {
+  const latestAttempt = Date.now() + 150_000;
   const day = now.toISOString().slice(0, 10);
-  const freeSlug = `interlinked-free-${day}`;
-  const premiumSlug = `interlinked-premium-${day}`;
-  const { data: existing, error: lookupError } = await supabase.from("newsletter_posts").select("slug,status,published_at,subject")
-    .in("slug", [freeSlug, premiumSlug]);
-  if (lookupError) throw new Error("Today's Interlinked issue lookup failed");
-  if (existing?.length === 2 && existing.every(row => row.status === "published" && row.published_at)) {
-    return { day, freeSlug, premiumSlug, skipped: true };
-  }
+  const [freeSlug, premiumSlug] = issueSlugs(day);
+  const existing = await lookupDay(supabase, day);
+  if (publishedPair(existing)) return { day, freeSlug, premiumSlug, skipped: true };
 
-  const recent = await recentEditorialSignals(supabase, now);
-  const stories = await gatherStories(now, recent.links, recent.titles);
-  const lead = stories[0];
-  const practice = practiceForSource(lead, recent.practices);
-  const lesson = await writePractice(lead, practice);
-  const sourceNotes = stories.map(sourceNote);
-  const article = {
-    intro: lead
-      ? lesson.opening
-      : `${lesson.opening} Today's issue is a practical field guide. We did not verify a fresh announcement for this brief.`,
-    closing: "Interlinked is an AIS Empire publication built from the original Omni Interlinked project.",
-    keywords: ["AIS Interlinked", "applied AI", "AI operations"],
-    send_feedback: `ais-editorial/v1/${practice.id}`,
-    status: "published",
-    published_at: now.toISOString(),
-  };
-  const rows = [
-    {
-      ...article, slug: freeSlug, tier: "free",
-      subject: lead?.title || `${practice.subject} · ${day}`,
-      insights: lead ? sourceNotes : [practice.audience + ". " + lesson.steps[0]],
-      power_move: practice.move,
-    },
-    {
-      ...article, slug: premiumSlug, tier: "premium",
-      subject: lead ? `${practice.subject} · ${lead.title.slice(0, 108)}` : `${practice.subject} · ${day}`,
-      insights: [...sourceNotes, practice.audience + ".", ...lesson.steps], power_move: practice.move,
-      exclusive_insight: lesson.steps[2],
-      ai_recommendation: lesson.steps[0],
-    },
-  ];
-  // A unique slug protects retries. Never rewrite an issue that has already been published or replace someone's editorial draft.
-  const missing = rows.filter(row => !existing?.some(current => current.slug === row.slug));
-  if (missing.length) {
-    const { error } = await supabase.from("newsletter_posts").upsert(missing, { onConflict: "slug", ignoreDuplicates: true });
-    if (error) throw new Error("Interlinked issue publication failed");
+  let changed: boolean;
+  if (existing.some(row => row.status !== "published" || !row.published_at)) {
+    const marker = requireReadyPair(existing, day);
+    changed = await promoteInterlinkedDraftPair(now, marker);
+  } else {
+    const peer = existing[0];
+    const rows = await editionRows(supabase, now, latestAttempt, undefined, peer);
+    changed = await insertRows(supabase, rows.filter(row => row.slug !== peer?.slug));
   }
-  const { data: published, error: readError } = await supabase.from("newsletter_posts").select("slug")
-    .in("slug", [freeSlug, premiumSlug]).eq("status", "published").not("published_at", "is", null);
-  if (readError || published?.length !== 2) throw new Error("The published Interlinked issue pair could not be confirmed");
-  return { day, freeSlug, premiumSlug, skipped: false };
+  if (!publishedPair(await lookupDay(supabase, day))) throw new Error("The published Interlinked issue pair could not be confirmed");
+  return { day, freeSlug, premiumSlug, skipped: !changed };
 }

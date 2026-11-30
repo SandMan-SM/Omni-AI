@@ -1,4 +1,10 @@
-# Hermes Interlinked daily reliability pipeline
+# Interlinked host jobs
+
+The reader newsletter uses the central website’s publication cron at 14:05 UTC. Before publication, run the script-only Hermes job `stage-reader-edition.sh` from that website’s checkout. A 05:00 America/Denver schedule leaves time for review during both daylight and standard time. The script uses Node 24, the project URL and service role from `INTERLINKED_HOST_ENV_FILE` (default `.env.local`) and the host’s authenticated Codex CLI. Each writing or fact-checking turn runs with an empty temporary working directory, a read-only sandbox and disabled tools. It reads current sources, drafts both editions, runs a separate fact check and stages the accepted pair as unpublished rows.
+
+Run `bash ops/hermes-interlinked/stage-reader-edition.sh --check-only` to preview the reviewed pair with no database writes. The script exits nonzero if it cannot prepare a qualifying pair. Running it again preserves previously staged and published pairs.
+
+## Historical artwork and delivery pipeline
 
 This pipeline copies the working Utah Main Street separation of concerns while
 leaving every Utah Main Street job and file untouched.

@@ -82,3 +82,7 @@ scripts/check-newsletter-report.ts
 
 # Telegram jobs run on the owner’s Hermes host.
 ops/omni-telegram/
+
+# Daily draft preparation runs on the editorial host with its local Codex login.
+scripts/stage-interlinked-edition.ts
+ops/hermes-interlinked/stage-reader-edition.sh

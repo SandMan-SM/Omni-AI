@@ -619,6 +619,7 @@ export function newsArticleSchema(post: {
   updated_at?: string | null;
   tier?: string | null;
   day_type?: string | null;
+  send_feedback?: string | null;
   quote?: string | Record<string, unknown> | null;
   // Two insight shapes are valid — plain string (legacy) or
   // { heading, body } object (structured, introduced on the 2026-04-23
@@ -735,7 +736,11 @@ export function newsArticleSchema(post: {
       : {}),
     articleSection,
     ...(wordCount ? { wordCount } : {}),
-    author: post.day_type === "general-news" ? {
+    author: post.send_feedback === "ais-editorial/v2" ? {
+      "@type": "Organization",
+      name: "AIS Interlinked",
+      url: "https://interlinked.news",
+    } : post.day_type === "general-news" ? {
       "@type": "Organization",
       name: "Omni AI Editorial",
       url: `${siteUrl}/about`,

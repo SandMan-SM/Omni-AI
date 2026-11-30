@@ -71,12 +71,15 @@ export async function deliverInterlinkedToReaders(now = new Date()) {
   if (!process.env.RESEND_API_KEY) throw new Error("Resend is not configured");
   const db = interlinkedDatabase();
   const { rows: [issue] } = await db.query<Issue>(`
-    select premium.id, premium.slug, premium.subject, premium.intro, premium.insights,
-           premium.power_move, premium.published_at, free.slug as free_slug
+    select premium.id, premium.slug, edition.subject, edition.intro, edition.insights,
+           edition.power_move, edition.closing, edition.send_feedback, premium.published_at, free.slug as free_slug
     from public.newsletter_posts premium
     join public.newsletter_posts free
       on free.slug = replace(premium.slug, 'interlinked-premium-', 'interlinked-free-')
       and free.status = 'published' and free.published_at is not null
+    -- The legacy email lesson lived in the paired Premium row. New reader mail mirrors the public edition.
+    join public.newsletter_posts edition on edition.id = case
+      when free.send_feedback = 'ais-editorial/v2' then free.id else premium.id end
     where premium.slug = any($1::text[]) and premium.status = 'published'
       and premium.published_at between $2::timestamptz - interval '23 hours' and $2::timestamptz
       and premium.keywords @> '["AIS Interlinked"]'::jsonb
