@@ -1,3 +1,4 @@
+import { serviceArticleSummaries } from "@/lib/service-articles";
 import { Metadata } from "next";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
@@ -169,7 +170,7 @@ async function getArchivePosts(): Promise<{ posts: NewsletterCardPost[]; unavail
   const rows = (result as { data?: RawNewsletterSummary[]; error?: unknown } | null)?.data || [];
   const fallbackPosts = normalizeFilteredPosts(getNewsletterFallbackSummaries() as RawNewsletterSummary[]);
   const livePosts = normalizeFilteredPosts(rows);
-  const posts = mergeNewsletterPosts(livePosts, fallbackPosts);
+  const posts = mergeNewsletterPosts(livePosts, [...serviceArticleSummaries, ...fallbackPosts]);
 
   return {
     posts,

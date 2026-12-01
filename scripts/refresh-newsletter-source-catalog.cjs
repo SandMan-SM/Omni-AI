@@ -1,5 +1,6 @@
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const ts=require('typescript');
+const {verifiedServiceLibrary}=require('./verified-service-library.cjs');
 const retired=require('../lib/retired-federation-tenants.json');
 const retiredPublications=require('../lib/retired-federation-publications.json');
 const identity=value=>String(value||'').normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -13,6 +14,8 @@ const output=path.resolve(args.output||path.join(__dirname,'../lib/newsletter-so
 const dbSlugs=args['database-slugs']?JSON.parse(fs.readFileSync(path.resolve(args['database-slugs']),'utf8')):{};
 const coverageIssues=args['coverage-issues']?JSON.parse(fs.readFileSync(path.resolve(args['coverage-issues']),'utf8')):{};
 if(!coverageIssues||typeof coverageIssues!=='object'||Array.isArray(coverageIssues)||Object.entries(coverageIssues).some(([id,issue])=>!/^[a-z0-9][a-z0-9_-]{0,119}$/.test(id)||typeof issue!=='string'||!issue.trim()||issue.length>400||/[\r\n]/.test(issue)))throw Error('invalid_coverage_issues');
+const serviceProofs=args['verified-service-libraries']?JSON.parse(fs.readFileSync(path.resolve(args['verified-service-libraries']),'utf8')):{};
+const appliedServiceProofs=new Set();
 const appliedCoverageIssues=new Set();
 const rows=JSON.parse(fs.readFileSync(path.resolve(args.registry),'utf8')).filter(x=>x.role==='primary'&&!isRetired(x.tenant_slug,x.domain,x.vercel_project));
 const C={
@@ -62,14 +65,14 @@ function moduleLoader(root){
 function iso(v){if(typeof v!=='string'||!v)return null;let t=new Date(v);return Number.isFinite(t.getTime())?t.toISOString():null;}
 function texts(v){if(typeof v==='string')return v;if(Array.isArray(v))return v.filter(x=>typeof x==='string').join(' ');return null;}
 const posts=[],sources=[],inventory=[];
-function add(sourceId,p,route,defaultDate){
+function add(sourceId,p,route,defaultDate,verifiedPath){
  if(retiredPublications.some(row=>row.source_id===sourceId&&row.slugs.includes(p.slug)))return;
  const title=texts(p.title)||texts(p.question)||texts(p.subject)||texts(p.seoTitle);
  if(typeof p.slug!=='string'||!title)throw Error('article_metadata_missing_slug_or_title');
  const tags=[...(Array.isArray(p.tags)?p.tags:[]),...(Array.isArray(p.keywords)?p.keywords:[]),p.category,p.kind,p.topic].filter(x=>typeof x==='string'&&x.trim());
  const rawPreview=texts(p.excerpt)||texts(p.description)||texts(p.preview)||texts(p.deck)||texts(p.intro)||texts(p.introduction)||null;
  const preview=rawPreview?.replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').slice(0,421)||null;
- posts.push({sourceId,key:'static:'+p.slug,slug:p.slug,title,status:'published',publishedAt:iso(p.publishedAt||p.published||p.publishedDate||p.date||defaultDate),createdAt:null,tags:[...new Set(tags)],preview,path:route+p.slug});
+ posts.push({sourceId,key:'static:'+p.slug,slug:p.slug,title,status:'published',publishedAt:iso(p.publishedAt||p.published||p.publishedDate||p.date||defaultDate),createdAt:null,tags:[...new Set(tags)],preview,path:verifiedPath||route+p.slug});
 }
 for(const r of rows){
  // Imperium's authority is its Git root; Vercel's verified app root is Website.
@@ -79,8 +82,15 @@ for(const r of rows){
  if(r.tenant_slug==='imperium'&&fs.existsSync(path.join(root,'src/lib/newsletter-public.ts'))){
   c={name:'Imperium',niche:'leadership',module:'src/lib/newsletter-public.ts',export:'PUBLIC_NEWSLETTER_ARTICLES',route:'/newsletter/',family:'ts-articles',archive:'/newsletter'};
  }
+ const serviceLibrary=Object.hasOwn(serviceProofs,r.domain)?verifiedServiceLibrary(root,r.domain,serviceProofs[r.domain]):null;
+ if(serviceLibrary){
+  appliedServiceProofs.add(r.domain);
+  if(!c)c={name:serviceLibrary.brand,niche:'other',family:'verified-service-library',archive:serviceLibrary.archivePath,route:serviceLibrary.archivePath+'/'};
+  for(const item of serviceLibrary.articles)add(r.tenant_slug,item,'',undefined,item.path);
+ }
  const s={id:r.tenant_slug,name:c?.name||r.domain,siteUrl:'https://'+r.domain,niche:c?.niche||'other',available:!!c};
  const inv={...r,siteUrl:s.siteUrl,channel:c?.name||r.domain,niche:s.niche,adapter:c?.family||'none',sourceModule:c?.module||null,sourceExport:c?.export||null,archivePath:c?.archive||null,articleRoute:c?.route?c.route+'[slug]':null,requiresDeploy:!!c&&!['newsroom-db-markdown','leadfranchise-db','newsletter-posts-db'].includes(c.family),status:'inspected-canonical-source'};
+ if(serviceLibrary)inv.verifiedServiceArticles=serviceLibrary.articles.length;
  if(!c){s.state='absent';s.issue='No newsletter or news archive found';sources.push(s);inventory.push(inv);continue;}
  if(c.issue){s.available=false;s.issue=c.issue;}
  if(c.module){
@@ -121,6 +131,7 @@ for(const r of rows){
  if(coverageIssues[s.id]){s.available=false;s.state='unavailable';s.issue=coverageIssues[s.id];appliedCoverageIssues.add(s.id);}
  sources.push(s);inventory.push(inv);
 }
+if(Object.keys(serviceProofs).some(domain=>!appliedServiceProofs.has(domain)))throw Error('unrecognized_service_library_domain');
 if(Object.keys(coverageIssues).some(id=>!isRetired(id)&&!appliedCoverageIssues.has(id)))throw Error('unrecognized_coverage_issue_source');
 // Same tenant can appear under two primary domains in federation; retain one source per tenant.
 const uniqueSources=Array.from(new Map(sources.map(x=>[x.id,x])).values());

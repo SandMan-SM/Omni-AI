@@ -1,3 +1,4 @@
+import { getServiceArticle } from '@/lib/service-articles';
 import { ImageResponse } from "next/og";
 
 import { getNewsletterFallbackPost } from "@/lib/newsletter-fallback";
@@ -20,6 +21,9 @@ function withTimeout<T>(promise: PromiseLike<T>, ms: number): Promise<T | null> 
 
 export default async function OGImage({ params }: { params: { slug: string } }) {
   const { slug } = params;
+
+  const guide = getServiceArticle(slug);
+  if (guide) return Response.redirect(new URL(guide.image, process.env.NEXT_PUBLIC_SITE_URL || "https://omnileadsagi.com"), 307);
 
   // Fetch the post data
   // Use service role so OG images always generate — no RLS gating on shared links

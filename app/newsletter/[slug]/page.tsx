@@ -1,3 +1,5 @@
+import { getServiceArticle, serviceArticles } from "@/lib/service-articles";
+import { ServiceGuide, guideMetadata } from "@/components/newsletter/service-guide";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { cache, Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -7,7 +9,8 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { FireSparksBackdrop } from "@/components/fire-sparks-backdrop";
 import { JsonLd, newsArticleSchema, breadcrumbSchema } from "@/components/json-ld";
-import { Breadcrumb } from "@/components/breadcrumb";
+import { ArticleHero } from "@/components/newsletter/article-hero";
+import styles from "@/components/newsletter/article.module.css";
 import PageLoading from "@/components/page-loading";
 // Per-issue archive pages had no site footer — a reader who finished a post
 // could only share or click the CTA. Adding the shared Footer gives them a
@@ -55,7 +58,7 @@ type RawNewsletterSummary = {
 };
 
 export function generateStaticParams() {
-  return newsletterFallbackPosts.filter((post) => post.slug !== 'what-is-a-legacy-brand').map((post) => ({ slug: post.slug }));
+  return [...newsletterFallbackPosts, ...serviceArticles].filter(post => post.slug !== 'what-is-a-legacy-brand').map(post => ({ slug: post.slug }));
 }
 
 function normalizeKeywords(keywords: unknown): string[] {
@@ -387,6 +390,8 @@ async function getMoreIssueShelves(currentSlug: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const guide = getServiceArticle(slug);
+  if (guide) return guideMetadata(guide);
   const post = await getPost(slug);
   if (!post) return { title: "Newsletter Not Found" };
 
@@ -396,7 +401,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ogImage = `${siteUrl}/newsletter/${encodeURIComponent(slug)}/opengraph-image?v=custom-art-20260728-v2`;
   const description = newsletterShareDescription(post, 155);
   return {
-    title: `${post.subject} | ${post.day_type === "general-news" ? "General News by Omni AI" : "Interlinked by Omni AI"}`,
+    title: `${post.subject} | Interlinked`,
     description,
     keywords,
     // Canonical URL — consolidates any UTM/referrer variations back to
@@ -417,7 +422,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       type: "article",
       publishedTime: post.published_at,
-      siteName: post.day_type === "general-news" ? "Omni AI" : "Interlinked by Omni AI",
+      siteName: "Interlinked",
       url: postUrl,
       images: [
         { url: ogImage, width: 1200, height: 630, alt: post.subject },
@@ -436,6 +441,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function NewsletterPostPage({ params }: Props) {
   const { slug } = await params;
+  const guide = getServiceArticle(slug);
+  if (guide) return <ServiceGuide article={guide} />;
   // The issue itself decides whether this URL exists, so it is resolved
   // BEFORE the Suspense boundary opens — a segment-level `loading.tsx`
   // would flush a 200 first and turn every dead issue into a soft 404
@@ -465,12 +472,6 @@ async function NewsletterIssue({
   // reader sees the issue itself without waiting on them.
   const { premiumPosts, freePosts } = await getMoreIssueShelves(slug);
 
-  const date = new Date(post.published_at || post.created_at).toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
 
   const isPremium = post.tier === "premium";
   const isGeneralNews = post.day_type === "general-news";
@@ -479,7 +480,6 @@ async function NewsletterIssue({
     /^interlinked-(?:free|premium)-\d{4}-\d{2}-\d{2}$/.test(slug) &&
     tags.some((tag) => tag.toLowerCase() === "ais interlinked");
   const reported = isDailyInterlinked && "send_feedback" in post && post.send_feedback === "ais-editorial/v2";
-  const hasSourceCitations = isGeneralNews || isDailyInterlinked;
   // Featured-business shoutout — only fires for free posts whose slug
   // prefix matches a registered partner (prime_iv-, ltb-, leifson-, …).
   // Premium posts always return null. When a shoutout exists, the
@@ -488,7 +488,7 @@ async function NewsletterIssue({
   // convert against the post's actual subject.
   const shoutout = getShoutoutForSlug(slug, post.tier, post.published_at);
   // Ensure the counter reflects what actually renders in the list below.
-  const tagsToShow = tags.slice(0, 11);
+  const tagsToShow = Array.from(new Set(tags)).filter(tag => !["interlinked", "ais interlinked", "omni ai"].includes(tag.toLowerCase()));
 
   // Share metadata for the Web Share API (native share sheet on mobile +
   // modern desktop). Clipboard-copy fallback lives in the ShareButton.
@@ -502,11 +502,8 @@ async function NewsletterIssue({
   const subscribePrompt = (
     <section aria-labelledby="issue-subscribe-title" className="my-12 border-y border-white/20 py-10">
       <h2 id="issue-subscribe-title" className="font-serif text-3xl text-white">
-        {reported ? "Get the next issue by email" : "You made it to the last line."}
+        Get the next issue by email
       </h2>
-      {!reported && <p className="mt-3 text-gray-300">
-        The next issue may never cross your feed. Get it in your inbox.
-      </p>}
       <Link href="/reader" className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-stone-100 px-5 font-semibold text-stone-950">
         Subscribe to Interlinked
       </Link>
@@ -558,208 +555,35 @@ async function NewsletterIssue({
         </div>
       </header>
 
-      {/* Visible breadcrumb — paired with breadcrumbSchema above. Google
-          requires both the schema AND visible breadcrumbs for the SERP
-          breadcrumb chip to render. Three-level path makes issue pages
-          obviously navigable (Home → Newsletter → post). Positioned in
-          the seam between the header and the article meta so it doesn't
-          crowd the hero date/tier line. */}
-      <div className="relative z-10 max-w-5xl mx-auto px-5 pt-6">
-        <Breadcrumb
-          items={[
-            { name: "Home", href: "/" },
-            { name: "Newsletter", href: "/newsletter" },
-            { name: post.subject, href: `/newsletter/${post.slug}` },
-          ]}
-          className="text-xs"
-        />
-      </div>
-
-      {/* Article */}
       <article className="relative z-10 max-w-5xl mx-auto px-5 pt-6 pb-12 md:pb-20">
-        {/* Hero artwork stays behind the article header. The per-slug image
-            is decorative here because the visible H1 names the issue; the
-            dark overlays preserve the original hero readability. */}
-        <div className="relative mb-10 -mx-5 min-h-[360px] overflow-hidden border-y border-amber-500/25 bg-slate-950 shadow-[0_12px_50px_rgba(245,158,11,0.10)] sm:mx-0 sm:min-h-[420px]">
-          <Image
-            src={heroImage}
-            alt=""
-            fill
-            priority
-            unoptimized
-            sizes="(max-width: 1024px) 100vw, 960px"
-            quality={88}
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-black/30" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/10" />
-          <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(5,5,14,0.20)_0%,rgba(20,11,48,0.42)_62%,rgba(8,8,18,0.72)_100%)]" />
-          <div className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-amber-300 via-yellow-500 to-amber-700" />
-          <div className="relative flex min-h-[360px] flex-col justify-end p-5 sm:min-h-[420px] sm:p-8 md:p-10">
-            <div className="mb-4 flex flex-wrap items-center gap-3">
-              <span className={`text-xs font-semibold uppercase tracking-widest ${isPremium ? "text-amber-400" : "text-amber-300"}`}>
-                {isGeneralNews ? "General News" : isPremium ? "Interlinked Premium" : "Interlinked Free"}
-              </span>
-              <span className="text-xs text-gray-400">·</span>
-              <span className="text-xs text-gray-300">{date}</span>
-            </div>
-            <h1 className="max-w-3xl text-3xl font-bold leading-tight text-white drop-shadow-lg sm:text-4xl lg:text-5xl">
-              {post.subject}
-            </h1>
-            {/* Founder byline — visible E-E-A-T signal for Google, and the
-                anchor LLMs use when asked "who wrote this?". Links to /about
-                so the attribution resolves to a real Person entity. */}
-            <p className="mt-4 text-sm text-gray-200 drop-shadow-md">
-              {reported ? "By AIS Interlinked" : isGeneralNews ? "By Omni AI Editorial" : <>By{" "}
-              <Link
-                href="/about"
-                className="text-white underline underline-offset-2 decoration-white/30 transition-colors hover:decoration-white/70"
-              >
-                Alfred Belvedere
-              </Link>{" "}
-              — Founder, Omni AI</>}
-            </p>
-            {tagsToShow.length > 0 && (
-              <details className="mt-5 group/tags">
-                <summary className="flex cursor-pointer list-none items-center gap-1.5 text-xs text-gray-300 transition-colors hover:text-white">
-                  <svg className="w-3.5 h-3.5 transition-transform group-open/tags:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
-                  {tagsToShow.length} tags
-                </summary>
-                <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-2">
-                  {tagsToShow.map((kw: string) => (
-                    <span
-                      key={kw}
-                      className="whitespace-nowrap rounded-full border border-white/15 bg-black/45 px-2 py-0.5 text-[10px] text-gray-100 backdrop-blur-sm sm:px-2.5 sm:py-1 sm:text-[11px]"
-                    >
-                      {kw}
-                    </span>
-                  ))}
-                </div>
-              </details>
-            )}
+        <ArticleHero title={post.subject} description={<NewsletterSourceText text={post.intro || ""} />}
+          date={post.published_at || post.created_at} tags={tagsToShow} url={postUrl} />
+        <div className={styles.column}>
+          <Image src={heroImage} alt={`Editorial illustration for ${post.subject}`}
+            width={1200} height={675} priority unoptimized sizes="(max-width: 780px) 92vw, 736px" className={styles.image} />
+          {isGeneralNews && <small className="mt-2 block text-gray-400">Conceptual illustration.</small>}
+          <div className={styles.prose}>
+            <InterlinkedStoryBody
+              insights={isGeneralNews ? newsSections.flatMap(section => section.paragraphs) : insightBodies}
+              powerMove={powerMoveText}
+              closing={reported && "closing" in post ? renderText(post.closing) : ""}
+              analysis={isPremium && "exclusive_insight" in post ? renderText(post.exclusive_insight) : ""}
+              recommendation={isPremium && "ai_recommendation" in post ? renderText(post.ai_recommendation) : ""}
+            />
           </div>
-        </div>
-        {isGeneralNews && <p className="-mt-7 mb-10 text-xs leading-relaxed text-gray-400">Conceptual illustration; not a photograph of the people or events described.</p>}
-
-        {/* Quote — centered in the article column so every issue uses the
-            same balanced pull-quote treatment. Neutral lighter card bg
-            keeps it readable against the fire-spark backdrop; accent
-            border stays subtle. */}
-        {quote && (
-          <figure
-            className={`mx-auto mt-8 mb-12 max-w-2xl border-y bg-white/[0.045] px-6 py-10 sm:px-12 sm:py-12 backdrop-blur-sm ${
-              isPremium ? "border-amber-500/30" : "border-purple-500/30"
-            }`}
-          >
-            <blockquote>
-              <p className="text-center text-lg md:text-xl text-gray-100 italic leading-[1.75]">
-                &ldquo;{quote.text}&rdquo;
-              </p>
-            </blockquote>
-            {quote.attribution && (
-              <figcaption className="mt-5 text-center text-sm font-medium not-italic tracking-wide text-gray-400">
-                &mdash; {quote.attribution}
-              </figcaption>
-            )}
-          </figure>
-        )}
-
-        {/* Intro — data-speakable="intro" wires up the
-            SpeakableSpecification on newsArticleSchema so Google
-            Assistant news briefings, Siri read-aloud, and Alexa
-            flash briefings read this lede verbatim together with
-            the H1. Most newsrooms don't ship speakable — cheap
-            competitive edge for voice-surface retrieval. */}
-        <div className="mb-12">
-          <p
-            data-speakable="intro"
-            className="text-lg text-gray-200 leading-relaxed"
-          >
-            {hasSourceCitations ? <NewsletterSourceText text={post.intro || ""} /> : post.intro}
-          </p>
-        </div>
-
-        {/* Insights
-            ----------
-            Two authoring shapes ship in production for `insights` and both
-            need to render:
-
-              1. Plain string — the original shape used by every post from
-                 launch through 2026-04-22. Rendered as a single paragraph.
-              2. { heading, body } object — the richer structured shape
-                 first shipped on the 2026-04-23 vertical-SaaS premium
-                 issue (and newer Premium issues going forward).
-
-            Design call (per owner, 2026-04-23): only the section heading
-            ("Premium Insights" / "Today's Key Insights") is styled. The
-            per-insight `heading` field is deliberately NOT rendered — the
-            founder prefers a clean, uninterrupted flow from section title
-            → paragraphs → Power Move callout. For object-shaped insights
-            we render only the `body` text; for plain-string insights the
-            string itself is the body. Both shapes collapse to the same
-            visual output: an evenly-spaced stack of paragraphs. The
-            `heading` field stays in the DB for schema/metadata use (e.g.
-            future RSS titles) but stays invisible on the page. */}
-        {reported ? (
-          <InterlinkedStoryBody
-            insights={post.insights}
-            powerMove={powerMoveText}
-            closing={"closing" in post ? renderText(post.closing) : ""}
-            analysis={isPremium && "exclusive_insight" in post ? renderText(post.exclusive_insight) : ""}
-            recommendation={isPremium && "ai_recommendation" in post ? renderText(post.ai_recommendation) : ""}
-          />
-        ) : isGeneralNews ? (
-          <div className="mb-10 space-y-8">
-            {newsSections.map((section, index) => (
-              <section key={index} className="space-y-4">
-                {section.heading && <h2 className="text-xl font-semibold text-amber-200">{section.heading}</h2>}
-                {section.paragraphs.map((paragraph, paragraphIndex) => (
-                  <p key={paragraphIndex} className="text-gray-300 leading-relaxed">
-                    <NewsletterSourceText text={paragraph} />
-                  </p>
-                ))}
-              </section>
-            ))}
-          </div>
-        ) : (
-          <div className="mb-10">
-            <h2 className={`text-xl font-semibold mb-6 ${isPremium ? "text-amber-400" : "text-gradient"}`}>
-              {isPremium ? "Premium Insights" : "Today’s Key Insights"}
-            </h2>
-            <div className="space-y-4">
-              {insightBodies.map((body, index) => {
-                if (!body) return null;
-                return (
-                  <div key={index} className="py-4">
-                    <p className="text-gray-300 leading-relaxed">
-                      {isDailyInterlinked ? <NewsletterSourceText text={body} /> : body}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* Power Move */}
-        {!reported && powerMoveText && (
-          <div className="mb-10">
-            <p className={`text-xs font-bold uppercase tracking-widest mb-4 ${isPremium ? "text-amber-400" : "text-purple-400"}`}>
-              Power Move
-            </p>
-            <p className="text-lg text-gray-200 leading-relaxed">
-              {isDailyInterlinked ? <NewsletterSourceText text={powerMoveText} /> : powerMoveText}
-            </p>
-          </div>
-        )}
-
+          {quote && <figure className="my-6 border-l border-amber-300/40 pl-5 italic text-gray-300">
+            <blockquote>“{quote.text}”</blockquote>
+            {quote.attribution && <figcaption>{quote.attribution}</figcaption>}
+          </figure>}
         {/* Shoutout posts (free + slug matches a registered partner) swap
             the generic Schedule-a-Meeting CTA for a website-preview card
             pointing at the featured business. Keeps the post focused on
             the actual subject and pushes conversion to the partner. */}
-        {shoutout && <FeaturedBusinessCard shoutout={shoutout} />}
+        {shoutout ? <FeaturedBusinessCard shoutout={shoutout} /> : subscribePrompt}
+        </div>
+      </article>
+      <aside aria-label="More from Interlinked" className="relative z-10 max-w-5xl mx-auto px-5 pb-12">
 
-        {isDailyInterlinked && subscribePrompt}
 
         {/* Archived issues retain their original rewards and services CTA. */}
         {!isDailyInterlinked && !shoutout && (
@@ -842,20 +666,7 @@ async function NewsletterIssue({
           </div>
         )}
 
-        {/* Sponsor + partnership block — Fred (sponsor) primary, Live
-            Better Podcast (partnership) secondary. Renders on EVERY post
-            regardless of shoutout state, sitting after the conversion
-            CTA so it never competes with it for the headline action.
-            All clicks + shares + impressions ping inbound_omnileads_events
-            so the dashboard at /dashboard shows attribution. */}
         <SponsorBanner slug="omnileads" seed={post.slug || post.id || ""} />
-
-        {!isDailyInterlinked && subscribePrompt}
-        {/* Closing */}
-        <p className="text-center text-gray-400 italic text-lg my-10">
-          Powered by Omni AI
-        </p>
-
         {(premiumPosts.length > 0 || freePosts.length > 0) && (
           <section className="mt-16 space-y-10 border-t border-white/5 pt-10">
             {premiumPosts.length > 0 && (
@@ -912,7 +723,7 @@ async function NewsletterIssue({
           </section>
         )}
 
-      </article>
+      </aside>
       <Footer />
     </div>
   );

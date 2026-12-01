@@ -1,3 +1,4 @@
+import { getServiceArticle } from '@/lib/service-articles';
 import { ImageResponse } from "next/og";
 import { createClient } from "@supabase/supabase-js";
 import { getNewsletterFallbackPost } from "@/lib/newsletter-fallback";
@@ -167,6 +168,8 @@ function TopicMotif({ theme, hash, colors }: { theme: ArtworkTheme; hash: number
 
 export async function GET(request: Request, { params }: { params: { slug: string } }) {
   const slug = params.slug;
+  const guide = getServiceArticle(slug);
+  if (guide) return Response.redirect(new URL(guide.image, request.url), 307);
   const generatedArtwork = await getGeneratedArtwork(request, slug);
   if (generatedArtwork) return generatedArtwork;
 

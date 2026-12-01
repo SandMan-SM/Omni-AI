@@ -244,6 +244,7 @@ function OfferCard({
   return (
     <article
       className={`${height} min-w-0 [perspective:1400px]`}
+      id={offer.key}
       aria-label={`${offer.title} service card`}
     >
       <div

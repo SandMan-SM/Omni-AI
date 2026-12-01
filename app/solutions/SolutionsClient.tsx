@@ -67,7 +67,7 @@ function ServiceCard({
   featured?: boolean;
 }) {
   return (
-    <div
+    <div id={sol.key}
       className={
         "relative flex flex-col overflow-hidden rounded-3xl border p-6 sm:p-7 " +
         (featured
@@ -211,7 +211,7 @@ export function SolutionsClient({
 
         {/* AI CEO — feature band */}
         {aiCeo ? (
-          <section className="relative border-t border-white/5 bg-black/40">
+          <section id={aiCeo.key} className="relative border-t border-white/5 bg-black/40">
             <div className="mx-auto max-w-6xl px-6 py-14 sm:py-16">
               <p className="text-[11px] uppercase tracking-[0.4em] text-zinc-500">
                 Flagship

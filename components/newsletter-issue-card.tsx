@@ -10,6 +10,7 @@ export type NewsletterCardPost = {
   tier: string;
   published_at: string;
   created_at?: string;
+  image?: string;
 };
 
 export function normalizeNewsletterKeywords(keywords: unknown): string[] {
@@ -55,7 +56,7 @@ export function NewsletterIssueCard({
   const isPremium = post.tier === "premium";
   const isGeneralNews = normalizeNewsletterKeywords(post.keywords).some(keyword => keyword.toLowerCase().replace(/[-_]/g, " ") === "general news");
   const targetHref = href || `/newsletter/${post.slug}`;
-  const tierLabel = post.slug === 'what-is-a-legacy-brand' ? 'Perspective' : isGeneralNews ? "General News" : isPremium ? "Interlinked Premium" : "Interlinked Free";
+  const tierLabel = post.tier === 'service-guide' || post.slug === 'what-is-a-legacy-brand' ? 'Interlinked' : isGeneralNews ? "General News" : isPremium ? "Interlinked Premium" : "Interlinked Free";
   const preview = isGeneralNews ? newsletterSourceLinks(post.intro).map(part => part.text).join("") : post.intro;
 
   return (
@@ -65,7 +66,7 @@ export function NewsletterIssueCard({
     >
       <div className="relative h-full min-h-0 bg-black">
         <Image
-          src={newsletterIssueImageUrl(post.slug)}
+          src={post.image || newsletterIssueImageUrl(post.slug)}
           alt=""
           fill
           unoptimized

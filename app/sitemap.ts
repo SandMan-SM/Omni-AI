@@ -1,3 +1,4 @@
+import { serviceArticles } from "@/lib/service-articles";
 import type { MetadataRoute } from "next";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { COMPARISON_SLUGS } from "@/lib/comparison-data";
@@ -250,6 +251,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...comparisonPages,
     ...landingPages,
     ...newsletterPages,
+    ...serviceArticles.map(article => ({ url: `${baseUrl}/newsletter/${article.slug}`, lastModified: article.date })),
     ...marketingLandings,
   ];
 }

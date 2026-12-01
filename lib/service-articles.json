@@ -1,0 +1,1456 @@
+{
+  "brand": "Interlinked",
+  "archivePath": "/newsletter",
+  "articles": [
+    {
+      "slug": "budget-meta-lead-ads",
+      "title": "How much should you budget for Meta lead ads?",
+      "description": "Work backward from the cost of a customer to decide what one inquiry is worth.",
+      "date": "2026-12-01",
+      "tags": [
+        "Meta ads cost",
+        "Campaign budget",
+        "Lead generation"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-campaign.jpg",
+      "imageAlt": "AI campaign planning visual connecting creative variations with audiences.",
+      "paragraphs": [
+        "Start with what a completed sale leaves after direct costs. Decide how much of that contribution you can spend to win the customer, then multiply that allowance by the share of inquiries that become customers. If your acquisition allowance is $300 and one inquiry in ten closes, your planning ceiling is $30 per inquiry before management fees.",
+        "Use a matched group of leads to calculate that closing rate. A consultation booked last week may still be open. Mixing this week’s ad spend with sales from a different month can make an expensive campaign look profitable. Separate media spend, management, creative production and sales labor in the budget.",
+        "Ask your provider to propose a test budget, the result it buys enough observations to evaluate, and a review date. If your test can afford only a few inquiries, judge the form and follow-up first. A handful of leads cannot establish a dependable cost per customer."
+      ],
+      "service": "Meta AI Advertising",
+      "cta": {
+        "label": "Explore Meta advertising",
+        "href": "/service/meta-ai-advertising#meta-ai-advertising"
+      },
+      "sources": [
+        "https://www.facebook.com/business/ads/ad-objectives/lead-generation/lead-ads-with-forms"
+      ]
+    },
+    {
+      "slug": "instant-form-or-website",
+      "title": "Should Meta leads use an instant form or your website?",
+      "description": "Choose the destination that gives a buyer enough context and your team enough information to respond.",
+      "date": "2026-12-01",
+      "tags": [
+        "Meta lead ads instant forms",
+        "Landing pages",
+        "Lead quality"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-campaign.jpg",
+      "imageAlt": "AI campaign planning visual connecting creative variations with audiences.",
+      "paragraphs": [
+        "An instant form keeps the inquiry inside Facebook or Instagram. That suits a simple next step, such as requesting a callback for a familiar service. A website gives you room to show a portfolio, explain eligibility or let someone compare plans before sharing contact details.",
+        "Write down what the salesperson needs for the first useful conversation. For a remodeler, the property location, project type and timing can matter more than a long questionnaire. Ask those questions in both destinations and use identical definitions for an eligible lead and a booked visit.",
+        "Compare the destinations on cost per completed next step. If one brings twenty inquiries and one appointment while another brings ten inquiries and three appointments, the booking numbers change the buying decision. Check both a mobile form submission and the normal path into the sales queue before assigning more spend."
+      ],
+      "service": "Meta AI Advertising",
+      "cta": {
+        "label": "Explore Meta advertising",
+        "href": "/service/meta-ai-advertising#meta-ai-advertising"
+      },
+      "sources": [
+        "https://www.facebook.com/business/ads/ad-objectives/lead-generation/lead-ads-with-forms"
+      ]
+    },
+    {
+      "slug": "advantage-plus-leads-campaign",
+      "title": "When is an Advantage+ leads campaign worth testing?",
+      "description": "Use a stable offer and a business outcome to evaluate campaign automation.",
+      "date": "2026-12-01",
+      "tags": [
+        "Advantage+ leads campaign",
+        "Meta advertising",
+        "Campaign testing"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-campaign.jpg",
+      "imageAlt": "AI campaign planning visual connecting creative variations with audiences.",
+      "paragraphs": [
+        "An Advantage+ leads test is easier to interpret when the business already knows whom it can serve, which offer it wants to advertise and what counts as a useful inquiry. If the offer changes every week, a change in lead quality has several possible explanations.",
+        "Give the automated and comparison campaigns the same conversion definition. Keep the service area, time window and follow-up standard comparable. Track qualified conversations, appointments and sales alongside the platform’s reported leads. A cheap inquiry outside the service area has little value to the team answering it.",
+        "Agree on a decision rule before launch. For example, expand only after the test produces enough mature opportunities to compare acquisition cost, with enough calendar capacity to serve the additional bookings. A change in click-through rate alone cannot answer that question."
+      ],
+      "service": "Meta AI Advertising",
+      "cta": {
+        "label": "Explore Meta advertising",
+        "href": "/service/meta-ai-advertising#meta-ai-advertising"
+      },
+      "sources": [
+        "https://www.facebook.com/business/ads/meta-advantage-plus/leads"
+      ]
+    },
+    {
+      "slug": "meta-pixel-or-conversions-api",
+      "title": "Do you need Conversions API if you already use Meta Pixel?",
+      "description": "Map where each business event happens before paying for server-side tracking.",
+      "date": "2026-12-01",
+      "tags": [
+        "Facebook Conversions API",
+        "Meta Pixel",
+        "Server-side tracking"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-api.jpg",
+      "imageAlt": "A conversion event moving from an advertiser’s server to the campaign reporting system.",
+      "paragraphs": [
+        "Start with one conversion, such as a confirmed appointment. The browser might know a visitor reached a thank-you page while the booking system holds the actual confirmation. A server event can report the confirmed action from the system that recorded it. The two signals have different origins even when they describe the same booking.",
+        "Ask for an event map covering the trigger, event name, unique identifier, permitted fields and system responsible for the record. Include how consent choices are applied. Server-side delivery still requires a reason to collect and share each field.",
+        "Commission a comparison using test events. One real booking should produce one counted booking when both browser and server describe it. A cancelled attempt should never become a completed appointment. An integration proposal should specify who checks those cases and how discrepancies are handled."
+      ],
+      "service": "Meta AI Advertising + API Integration",
+      "cta": {
+        "label": "Review the API integration package",
+        "href": "/service/meta-ai-advertising#meta-ai-advertising-api"
+      },
+      "sources": [
+        "https://www.facebook.com/business/tools/conversions-api"
+      ]
+    },
+    {
+      "slug": "meta-pixel-event-deduplication",
+      "title": "Why are Meta Pixel and server events counting twice?",
+      "description": "Trace one transaction across both delivery paths to find duplicate conversions.",
+      "date": "2026-12-01",
+      "tags": [
+        "Meta pixel deduplication",
+        "Event ID",
+        "Conversions API"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-api.jpg",
+      "imageAlt": "A conversion event moving from an advertiser’s server to the campaign reporting system.",
+      "paragraphs": [
+        "A browser event and a server event can describe the same purchase or booking. Meta’s deduplication guidance uses a matching event name and event ID. If the browser generates one identifier and the commerce system generates a different one for that same order, both reports can appear to be independent actions.",
+        "Select a test order and follow its event ID from checkout to the server’s retry log. Refreshing the confirmation page, receiving the payment callback again or retrying a delayed delivery should preserve the business event’s identity. A second genuine order must receive its own identifier.",
+        "Review the business ledger alongside event diagnostics. Match completed orders using the same reporting window and account for cancellations and timing. Platform attribution and raw order totals measure different things, so the strongest acceptance test starts with known individual events and their recorded outcomes."
+      ],
+      "service": "Meta AI Advertising + API Integration",
+      "cta": {
+        "label": "Review the API integration package",
+        "href": "/service/meta-ai-advertising#meta-ai-advertising-api"
+      },
+      "sources": [
+        "https://www.facebook.com/business/tools/conversions-api"
+      ]
+    },
+    {
+      "slug": "meta-event-match-quality",
+      "title": "What does Meta event match quality tell you?",
+      "description": "Separate the ability to match an event from the value of the conversion behind it.",
+      "date": "2026-12-01",
+      "tags": [
+        "Meta event match quality score",
+        "Event diagnostics",
+        "Conversion tracking"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-api.jpg",
+      "imageAlt": "A conversion event moving from an advertiser’s server to the campaign reporting system.",
+      "paragraphs": [
+        "Meta’s event matching relies on the identifying signals that can be shared for a particular event. A buyer reviewing a tracking implementation needs to ask which information was available, whether it was appropriately permitted and whether the event represented the intended action.",
+        "Choose a few common journeys: a returning signed-in buyer, an anonymous visitor and someone who declines optional tracking. Document the expected behavior for each. The declined case is a test of whether preferences are respected, even when honoring them means less data for matching.",
+        "Assess the integration with several measures together. Compare event freshness, duplicate handling and ledger reconciliation, then review the sales outcomes from eligible leads. A higher diagnostic score, in isolation, does not show that revenue rose or that the underlying funnel improved."
+      ],
+      "service": "Meta AI Advertising + API Integration",
+      "cta": {
+        "label": "Review the API integration package",
+        "href": "/service/meta-ai-advertising#meta-ai-advertising-api"
+      },
+      "sources": [
+        "https://www.facebook.com/business/tools/conversions-api"
+      ]
+    },
+    {
+      "slug": "connect-meta-lead-ads-crm",
+      "title": "What should a Meta lead ads CRM integration include?",
+      "description": "Follow one inquiry from the ad through assignment, contact and the sales outcome.",
+      "date": "2026-12-01",
+      "tags": [
+        "Facebook lead ads CRM integration",
+        "Lead routing",
+        "Sales pipeline"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-crm.jpg",
+      "imageAlt": "A connected advertising workflow showing CRM, SMS and email follow-up.",
+      "paragraphs": [
+        "The first handoff is lead retrieval. A submission should create or update the right contact, preserve the specific inquiry, and record the offer and campaign context. Decide how the business handles a returning customer asking about a second service before choosing the integration.",
+        "The second handoff is ownership. Route the inquiry by a rule the team can explain, such as service area, and identify who covers an unavailable rep. Store the preferred contact method and the form’s permission record. An email subscription, a request for a callback and permission for recurring texts are separate decisions.",
+        "The third handoff is feedback. Agree on the milestone worth reporting, such as a qualified consultation, and return eligible outcomes to the marketing team. Test a new contact, a repeat inquiry and a temporary delivery failure. Each should leave a visible record and a clear person responsible for the next action."
+      ],
+      "service": "Meta AI + API + CRM",
+      "cta": {
+        "label": "Explore advertising and CRM integration",
+        "href": "/service/meta-ai-advertising#meta-ai-advertising-api-crm"
+      },
+      "sources": [
+        "https://www.facebook.com/business/ads/ad-objectives/lead-generation/lead-ads-with-forms"
+      ]
+    },
+    {
+      "slug": "measure-lead-response-time",
+      "title": "How should you measure lead response time?",
+      "description": "Track the first useful human response and locate the delay between inquiry and booking.",
+      "date": "2026-12-01",
+      "tags": [
+        "Lead response time",
+        "SMS follow-up",
+        "CRM reporting"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-crm.jpg",
+      "imageAlt": "A connected advertising workflow showing CRM, SMS and email follow-up.",
+      "paragraphs": [
+        "Measure from the moment a lead is received to the first substantive reply. An automated receipt can tell a customer their request arrived, but it does not answer whether a technician can visit or which documents to bring. Record both timestamps so the team can see the difference.",
+        "Break the interval into capture, assignment and response. A slow capture points to the integration, a long assignment wait points to routing, and an unanswered assigned inquiry points to scheduling or staffing. Report business-hours and after-hours results separately so an overnight inquiry is compared with similar cases.",
+        "Review the median and the longest waits alongside booked outcomes. A quick average can hide an entire region sitting in an unattended queue. Choose the slowest repeatable handoff, assign an owner, and check the same interval after the fix before adding more automated messages."
+      ],
+      "service": "Meta AI + API + CRM",
+      "cta": {
+        "label": "Explore advertising and CRM integration",
+        "href": "/service/meta-ai-advertising#meta-ai-advertising-api-crm"
+      },
+      "sources": [
+        "https://www.facebook.com/business/ads/ad-objectives/lead-generation/lead-ads-with-forms"
+      ]
+    },
+    {
+      "slug": "optimize-for-qualified-leads",
+      "title": "When should Meta optimize for qualified leads?",
+      "description": "Define a consistent sales milestone before using CRM outcomes for campaign optimization.",
+      "date": "2026-12-01",
+      "tags": [
+        "Conversion leads CRM",
+        "Qualified lead",
+        "Lead ads"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-crm.jpg",
+      "imageAlt": "A connected advertising workflow showing CRM, SMS and email follow-up.",
+      "paragraphs": [
+        "Start when the sales team can identify the same qualified event consistently. For a contractor, that might mean a request in the correct service area with a project the business performs. A vague stage called “good lead” means something different to each rep and produces a noisy signal.",
+        "Check how often that stage is recorded and how long it takes to reach it. A pipeline updated once a month gives the campaign slow feedback. Track which leads were never reviewed, since a blank status and an ineligible customer have different meanings.",
+        "Ask the provider to map a real stage change from CRM to the advertising platform, then verify it against your internal counts. Compare campaigns using qualified opportunities and eventual sales after a suitable closing window. The cost per initial form submission is only the first price in that calculation."
+      ],
+      "service": "Meta AI + API + CRM",
+      "cta": {
+        "label": "Explore advertising and CRM integration",
+        "href": "/service/meta-ai-advertising#meta-ai-advertising-api-crm"
+      },
+      "sources": [
+        "https://www.facebook.com/business/ads/ad-objectives/lead-generation/lead-ads-with-forms"
+      ]
+    },
+    {
+      "slug": "local-seo-scope-and-cost",
+      "title": "What should a local SEO quote cover?",
+      "description": "Price the work against the services, locations and customer actions it will support.",
+      "date": "2026-12-01",
+      "tags": [
+        "Local SEO cost per month",
+        "Google Business Profile",
+        "Local services"
+      ],
+      "image": "/service/meta-ai-advertising/seo-reach.jpg",
+      "imageAlt": "A map showing how search visibility can expand across local and regional markets.",
+      "paragraphs": [
+        "A useful quote identifies the locations you serve, the services that can be booked and the pages customers actually need. A one-location business may need an accurate Business Profile, a clear service page and a reliable phone or booking path before it needs a larger content program.",
+        "Ask for a baseline by location: relevant search impressions, qualified calls or requests, and which pages generated them. Google describes local results in terms of relevance, distance and prominence. A vendor can improve business information and content, but cannot move your shop closer to a distant searcher.",
+        "Compare proposals on named deliverables, ownership of the accounts, reporting frequency and responsibility for fixes. If two offers have different prices, identify whether the difference buys a second market, implementation work or additional measurement. A list of keyword positions alone does not tell you what the monthly fee covers."
+      ],
+      "service": "SEO",
+      "cta": {
+        "label": "Compare SEO service levels",
+        "href": "/service/meta-ai-advertising#seo-first-11"
+      },
+      "sources": [
+        "https://support.google.com/business/answer/7091"
+      ]
+    },
+    {
+      "slug": "multi-location-seo-pages",
+      "title": "When does a second location need its own SEO page?",
+      "description": "Give each location page a specific job a customer cannot finish on the main page.",
+      "date": "2026-12-01",
+      "tags": [
+        "Multi location SEO services",
+        "Location pages",
+        "Regional SEO"
+      ],
+      "image": "/service/meta-ai-advertising/seo-reach.jpg",
+      "imageAlt": "A map showing how search visibility can expand across local and regional markets.",
+      "paragraphs": [
+        "A separate location page earns its place when a buyer needs information that changes by location. Address, hours, available services, parking instructions or the team taking appointments are concrete differences. A visitor comparing two branches should be able to choose the right one after reading.",
+        "For a business that travels to customers, distinguish the office location from its genuine service area. Describe the work performed there and include examples you have permission to publish. Swapping only a city name across identical pages gives the reader little reason to visit a second page.",
+        "Review each location’s requests with the people who fulfill them. If one page attracts bookings the branch cannot serve, correct the offer and routing before buying more visibility. Roll out the next market when you have accurate information, a responsible local contact and a way to measure qualified demand."
+      ],
+      "service": "SEO",
+      "cta": {
+        "label": "Compare SEO service levels",
+        "href": "/service/meta-ai-advertising#seo-first-11"
+      },
+      "sources": [
+        "https://support.google.com/business/answer/7091"
+      ]
+    },
+    {
+      "slug": "seo-for-google-ai-overviews",
+      "title": "Do AI Overviews require a separate SEO package?",
+      "description": "Evaluate an AI-search proposal against indexing, original evidence and measurable discovery.",
+      "date": "2026-12-01",
+      "tags": [
+        "AI overview SEO services",
+        "Search Console",
+        "AI search"
+      ],
+      "image": "/service/meta-ai-advertising/seo-reach.jpg",
+      "imageAlt": "A map showing how search visibility can expand across local and regional markets.",
+      "paragraphs": [
+        "Google’s guidance for AI features starts with familiar search requirements. A useful first question for a vendor is whether your important pages can be crawled, indexed and shown with a snippet. A proposal for special AI markup deserves a reference to an actual platform requirement.",
+        "Choose one buying question your company can answer from experience. Publish the conditions under which your answer changes, examples a customer can check, and the service or location the reader can act on. Make that information available in text and link it from the relevant service page.",
+        "Set expectations for measurement before signing. Review query visibility and landing-page activity together with inquiries that meet your sales definition. Ask which measures come from Search Console, which come from your analytics, and which are observations from sampled AI answers. Those sources answer different questions."
+      ],
+      "service": "SEO",
+      "cta": {
+        "label": "Compare SEO service levels",
+        "href": "/service/meta-ai-advertising#seo-first-11"
+      },
+      "sources": [
+        "https://developers.google.com/search/docs/appearance/ai-features"
+      ]
+    },
+    {
+      "slug": "family-digital-archive-first-step",
+      "title": "What belongs in a family digital archive first?",
+      "description": "Choose one irreplaceable record and preserve enough context for the next person to use it.",
+      "date": "2026-12-01",
+      "tags": [
+        "Digital family archive",
+        "Digital preservation",
+        "Family records"
+      ],
+      "image": "/service/meta-ai-advertising/legacy-vault.jpg",
+      "imageAlt": "A digital vault representing protected long-term records.",
+      "paragraphs": [
+        "Start with an item whose meaning depends on someone who can still explain it. A photograph of a workshop closing can capture an important family decision, but the image alone will not explain who worked there or why the doors closed. Record that context while the people involved can correct it.",
+        "Keep the original file and a short description together. Include the date or best estimate, the names people consent to share, who supplied the information and any restrictions on access. The Library of Congress’s personal digital archiving guidance offers a starting point for choosing formats and describing family collections.",
+        "Ask another steward to locate and open the item without your help. If the file is trapped in one account or the story lives only in your memory, address that gap before digitizing a second box. The Legacy program currently accepts expressions of interest while public enrollment is closed."
+      ],
+      "service": "Legacy",
+      "cta": {
+        "label": "Check Legacy availability",
+        "href": "/service/meta-ai-advertising#legacy"
+      },
+      "sources": [
+        "https://www.loc.gov/static/programs/digital-preservation/personal-digital-archiving/"
+      ]
+    },
+    {
+      "slug": "oral-history-interview-for-family",
+      "title": "How do you preserve a family interview in context?",
+      "description": "Capture an account that descendants can interpret, revisit and distinguish from later edits.",
+      "date": "2026-12-01",
+      "tags": [
+        "Oral history interview questions",
+        "Family history",
+        "Digital archive"
+      ],
+      "image": "/service/meta-ai-advertising/legacy-vault.jpg",
+      "imageAlt": "A digital vault representing protected long-term records.",
+      "paragraphs": [
+        "Build the interview around one decision. Ask what happened, which choices were available and what information the speaker had at the time. A concrete memory about closing a store can teach more than a general question about the secret of running a business.",
+        "Ask what can be recorded, shared with family or kept private. Save the original recording, record the interview date and speakers, and attach a brief description. If a transcript is generated, have the speaker or a trusted reviewer check names, dates and passages where the meaning is uncertain.",
+        "Keep edits linked to the original. A descendant who hears a polished excerpt should be able to find the longer context if permissions allow. Test playback on another device and leave the steward instructions for locating the backup before committing the entire collection to one platform."
+      ],
+      "service": "Legacy",
+      "cta": {
+        "label": "Check Legacy availability",
+        "href": "/service/meta-ai-advertising#legacy"
+      },
+      "sources": [
+        "https://www.loc.gov/static/programs/digital-preservation/personal-digital-archiving/"
+      ]
+    },
+    {
+      "slug": "digital-archive-provider-handoff",
+      "title": "What should you ask a digital archive provider about handoff?",
+      "description": "Test portability, access and recovery before entrusting a family collection to a provider.",
+      "date": "2026-12-01",
+      "tags": [
+        "Digital preservation services",
+        "Archive export",
+        "Long-term access"
+      ],
+      "image": "/service/meta-ai-advertising/legacy-vault.jpg",
+      "imageAlt": "A digital vault representing protected long-term records.",
+      "paragraphs": [
+        "Ask to see a sample export containing an original recording, its transcript and the description that links the two. Check whether a family member could understand those relationships after moving the files to another system. Exporting a folder of anonymous filenames solves only part of the problem.",
+        "Assign responsibility for access and recovery. One person may manage the archive while another holds backup instructions. Record how private material stays restricted, how changes are documented and how a new steward takes over. Avoid placing passwords or access codes in the public family history.",
+        "Try a restoration with a small sample before adding sensitive originals. Open a recovered file, check its description and confirm the right people can access it. A provider’s answer is more meaningful when your family has seen that handoff work. The current Legacy offering is an interest list for future availability."
+      ],
+      "service": "Legacy",
+      "cta": {
+        "label": "Check Legacy availability",
+        "href": "/service/meta-ai-advertising#legacy"
+      },
+      "sources": [
+        "https://www.loc.gov/static/programs/digital-preservation/personal-digital-archiving/"
+      ]
+    },
+    {
+      "slug": "choose-ai-training-for-a-small-team",
+      "title": "What should a small team look for in AI training?",
+      "description": "Evaluate a workshop against one recurring job the team already understands.",
+      "date": "2026-12-01",
+      "tags": [
+        "AI training for business",
+        "Workflow training",
+        "Small teams"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ecosystem-hero.png",
+      "imageAlt": "A network of connected business applications used in workflow planning.",
+      "paragraphs": [
+        "Choose a task with a clear beginning, owner and finished output. Turning a set of approved meeting notes into a draft follow-up is easier to evaluate than asking a system to run the business. Bring an example where a missing detail would materially change the answer.",
+        "Ask whether the session covers the full exercise: selecting inputs, reviewing the output, correcting a mistake and deciding what still needs a person. A polished demonstration can make a workflow look simple while leaving the team unprepared for an incomplete record or an unusual customer request.",
+        "Use a small practice set with sensitive details removed. Agree on one measure, such as how often an editor must rewrite an action item, and compare the result with the current process. Interlinked’s training page describes the business systems its program covers."
+      ],
+      "service": "Interlinked live AI training",
+      "cta": {
+        "label": "Explore Interlinked training",
+        "href": "/interlinked"
+      },
+      "sources": [
+        "https://omnileadsagi.com/interlinked"
+      ]
+    },
+    {
+      "slug": "first-ai-workflow-for-an-operator",
+      "title": "Which business workflow should you automate first?",
+      "description": "Select a narrow, reversible task whose output can be checked against existing records.",
+      "date": "2026-12-01",
+      "tags": [
+        "AI workflow training",
+        "Business automation",
+        "Approval steps"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ecosystem-hero.png",
+      "imageAlt": "A network of connected business applications used in workflow planning.",
+      "paragraphs": [
+        "Follow one job through the team’s current workday. A sales rep might open yesterday’s appointment notes, extract promised next steps and draft reminders. Count how often it happens, where information is copied and which mistakes would damage the customer relationship.",
+        "Score the candidate by repeatability, availability of examples and ease of correction. A reminder draft someone approves is a good practice case. Sending that message, changing an invoice or modifying a medical record introduces consequences the initial exercise does not need.",
+        "Run the practice workflow beside the existing method. Check each output against the original notes and log errors by type. When the team can explain where it succeeds and who handles an exception, it has a concrete basis for deciding what to automate next."
+      ],
+      "service": "Interlinked live AI training",
+      "cta": {
+        "label": "Explore Interlinked training",
+        "href": "/interlinked"
+      },
+      "sources": [
+        "https://omnileadsagi.com/interlinked"
+      ]
+    },
+    {
+      "slug": "measure-ai-workshop-roi",
+      "title": "How can you measure an AI workshop’s return?",
+      "description": "Include review time and rework in the cost of a pilot before expanding it.",
+      "date": "2026-12-01",
+      "tags": [
+        "AI training ROI",
+        "AI for business",
+        "Workflow pilot"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ecosystem-hero.png",
+      "imageAlt": "A network of connected business applications used in workflow planning.",
+      "paragraphs": [
+        "Pick one repeatable task and time it from start to an accepted output. Count the reviewer’s time, too. If a draft takes one minute to generate and nine minutes to check, comparing that first minute with a ten-minute manual task will overstate the savings.",
+        "Use the same examples and quality criteria before and after the workshop. Record missed facts, unnecessary edits and the exceptions that need a specialist. Keep a few difficult cases in the sample so the pilot reflects an ordinary workweek.",
+        "Estimate recurring benefit using the observed time saved per accepted task and the volume the team really handles. Subtract review, software and maintenance costs. A modest gain on a frequent task can justify continued use, while a fragile result may warrant a different workflow or more practice."
+      ],
+      "service": "Interlinked live AI training",
+      "cta": {
+        "label": "Explore Interlinked training",
+        "href": "/interlinked"
+      },
+      "sources": [
+        "https://omnileadsagi.com/interlinked"
+      ]
+    },
+    {
+      "slug": "what-should-an-ai-website-proposal-actually-deliver",
+      "title": "What should an AI website proposal actually deliver?",
+      "description": "Define the transaction a visitor must complete and the evidence you expect at handoff.",
+      "date": "2026-12-01",
+      "tags": [
+        "AI website development",
+        "Website proposal",
+        "Conversion design"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ecosystem-hero.png",
+      "imageAlt": "A visual map of connected business applications.",
+      "paragraphs": [
+        "Describe one valuable visit from start to finish. A customer choosing a service, checking eligibility and requesting a date gives the builder a concrete design problem. A request for an “AI-powered website” leaves the most important decisions unstated.",
+        "Separate ordinary website work from the AI feature. Ask who writes the service pages, where leads go, how staff can correct content, and which action requires human review. Each answer should name a deliverable and its owner.",
+        "Request an acceptance demonstration on a phone using a first-time and a returning visitor. Include a failed request. The visitor should receive an actionable message, and staff should be able to see which outcome occurred."
+      ],
+      "service": "Agentic Website",
+      "cta": {
+        "label": "Explore the Agentic Website build",
+        "href": "/solutions#web-agentic"
+      },
+      "sources": [
+        "https://developers.google.com/search/docs/appearance/core-web-vitals"
+      ]
+    },
+    {
+      "slug": "how-do-you-compare-two-custom-website-quotes",
+      "title": "How do you compare two custom website quotes?",
+      "description": "Compare the cost of launching and operating the same customer journey.",
+      "date": "2026-12-01",
+      "tags": [
+        "Custom website cost",
+        "Website development quote",
+        "Project scope"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ecosystem-hero.png",
+      "imageAlt": "A visual map of connected business applications.",
+      "paragraphs": [
+        "A lower quote can include fewer usable pages, while a higher one can hide basic content work in a maintenance contract. Give both suppliers the same page list, forms, integrations and mobile requirements before comparing totals.",
+        "Ask each supplier to identify exclusions and the person who owns the copy, images, domain, analytics and source code after launch. A low build price is less useful if routine edits require a new statement of work.",
+        "Compare first-year operating cost and a plausible change request, such as adding a service location. That exercise reveals whether the build can support how your business actually changes."
+      ],
+      "service": "Agentic Website",
+      "cta": {
+        "label": "Explore the Agentic Website build",
+        "href": "/solutions#web-agentic"
+      },
+      "sources": [
+        "https://developers.google.com/search/docs/appearance/core-web-vitals"
+      ]
+    },
+    {
+      "slug": "how-do-you-test-a-new-website-before-launch",
+      "title": "How do you test a new website before launch?",
+      "description": "Use a short list of customer tasks, including a slow mobile visit and a failed submission.",
+      "date": "2026-12-01",
+      "tags": [
+        "Website launch checklist",
+        "Core Web Vitals",
+        "Mobile website"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ecosystem-hero.png",
+      "imageAlt": "A visual map of connected business applications.",
+      "paragraphs": [
+        "Start with the pages that make money or answer a costly question. Ask someone unfamiliar with the design to find the relevant service, check its location and reach the next step on a phone.",
+        "Observe what happens as images and fonts load. A button that shifts under a visitor’s finger can spoil an otherwise fast page. Google’s Core Web Vitals cover loading, responsiveness and visual stability, which are useful alongside task completion.",
+        "Trace a permitted test inquiry through confirmation and staff receipt. Save the exact route, expected result and responsible owner for each failure so signoff depends on what a customer can do."
+      ],
+      "service": "Agentic Website",
+      "cta": {
+        "label": "Explore the Agentic Website build",
+        "href": "/solutions#web-agentic"
+      },
+      "sources": [
+        "https://developers.google.com/search/docs/appearance/core-web-vitals"
+      ]
+    },
+    {
+      "slug": "when-should-related-brands-share-a-website-platform",
+      "title": "When should related brands share a website platform?",
+      "description": "Choose shared infrastructure when it reduces duplicate work without merging customers’ identities.",
+      "date": "2026-12-01",
+      "tags": [
+        "Multi brand website platform",
+        "Multi site management"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ecosystem-hero.png",
+      "imageAlt": "A visual map of connected business applications.",
+      "paragraphs": [
+        "Two brands can use the same publishing software while keeping separate domains, contacts and offers. List which capabilities overlap, such as article publishing or appointment requests, and which promises must stay specific to each business.",
+        "Pick one shared change to model. Replacing a navigation component should be straightforward; changing a contact destination should require an explicit choice for each brand. Ask the builder to demonstrate both cases.",
+        "Pilot the platform with two sites whose audiences differ. Check the inquiry destination, visible identity and analytics attribution on both before assuming the same pattern works for the rest of the network."
+      ],
+      "service": "Federation Build",
+      "cta": {
+        "label": "Explore the Federation Build",
+        "href": "/solutions#web-federation"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "how-should-referral-credit-work-across-two-brand-websites",
+      "title": "How should referral credit work across two brand websites?",
+      "description": "Keep the referring placement and the business that earns the booking distinct.",
+      "date": "2026-12-01",
+      "tags": [
+        "Cross domain attribution",
+        "Referral tracking",
+        "Sponsor reporting"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ecosystem-hero.png",
+      "imageAlt": "A visual map of connected business applications.",
+      "paragraphs": [
+        "A visitor may discover a sponsor on one publication and book on another site days later. Define whether the commercial agreement rewards a click, an eligible inquiry or a completed booking. Those events rarely have the same count.",
+        "Give the placement a stable identifier and decide what a returning visit means. Compare the receiving business’s booking record with the referral report rather than treating every outbound click as a new lead.",
+        "Before launch, test two sponsors pointing to the same destination and one visitor who declines optional tracking. Label any unobservable outcomes honestly so reporting respects the customer’s choices."
+      ],
+      "service": "Federation Build",
+      "cta": {
+        "label": "Explore the Federation Build",
+        "href": "/solutions#web-federation"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "should-every-partner-site-publish-the-same-article",
+      "title": "Should every partner site publish the same article?",
+      "description": "Choose the original destination and decide what a second audience needs.",
+      "date": "2026-12-01",
+      "tags": [
+        "Content syndication",
+        "Partner publishing",
+        "Cross promotion"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ecosystem-hero.png",
+      "imageAlt": "A visual map of connected business applications.",
+      "paragraphs": [
+        "A network announcement may belong in several places, but an identical article on every domain can leave readers unsure which organization delivers the service. Decide who owns the full report and where corrections will be maintained.",
+        "Give the partner page a purpose of its own. A short introduction can explain why the news matters to that readership and link to the original. A separate full article is warranted when the partner can contribute local evidence or a different decision.",
+        "Keep a list of placements and their owners. When a claim changes or an offer closes, check each link and correction path, including the partner that supplied the image."
+      ],
+      "service": "Federation Build",
+      "cta": {
+        "label": "Explore the Federation Build",
+        "href": "/solutions#web-federation"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "what-belongs-in-a-managed-multi-site-contract",
+      "title": "What belongs in a managed multi-site contract?",
+      "description": "Specify which decisions the operator can make and how each brand can recover its records.",
+      "date": "2026-12-01",
+      "tags": [
+        "Managed multisite services",
+        "Website operations contract"
+      ],
+      "image": "/service/meta-ai-advertising/seo-reach.jpg",
+      "imageAlt": "A map showing local, regional and national market coverage.",
+      "paragraphs": [
+        "Start by naming each covered domain and the services included for it. Hosting, editing, incident response, sponsor management and software development can all appear under “management” while requiring very different staffing.",
+        "For each service, document who approves material changes, how quickly urgent requests are acknowledged and how a dispute over brand ownership is resolved. A retained operator should be able to show which instructions apply to a single site.",
+        "Discuss exit while both sides have time. Request an example export and list who can transfer domains, source repositories and reporting access. A signed handoff plan is easier to evaluate than a promise of continuity."
+      ],
+      "service": "Sovereign Empire",
+      "cta": {
+        "label": "Review the retained multi-site offering",
+        "href": "/solutions#web-empire"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "how-do-you-roll-out-a-change-across-several-brands",
+      "title": "How do you roll out a change across several brands?",
+      "description": "Use a small representative site to expose problems before they affect the rest.",
+      "date": "2026-12-01",
+      "tags": [
+        "Multi site deployment",
+        "Brand governance",
+        "Website rollout"
+      ],
+      "image": "/service/meta-ai-advertising/seo-reach.jpg",
+      "imageAlt": "A map showing local, regional and national market coverage.",
+      "paragraphs": [
+        "Group sites by the parts that genuinely differ: publishing system, language, contact workflow or payment provider. A pilot that tests only a simple brochure site cannot establish that a booking-heavy site will behave the same way.",
+        "Define success with the business owners. Check the right brand, service offer, image, destination and reporting record on the pilot, and agree who can stop the rollout when one of those checks fails.",
+        "Expand by group and retain a record of the exact version running on each site. That inventory lets the operator answer which customers saw a problem and recover only the affected surfaces."
+      ],
+      "service": "Sovereign Empire",
+      "cta": {
+        "label": "Review the retained multi-site offering",
+        "href": "/solutions#web-empire"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "what-proves-a-network-sponsorship-generated-value",
+      "title": "What proves a network sponsorship generated value?",
+      "description": "Settle the difference between exposure and attributable customer activity before accepting a sponsor.",
+      "date": "2026-12-01",
+      "tags": [
+        "Sponsorship reporting",
+        "Publisher network",
+        "Booking attribution"
+      ],
+      "image": "/service/meta-ai-advertising/seo-reach.jpg",
+      "imageAlt": "A map showing local, regional and national market coverage.",
+      "paragraphs": [
+        "Start with the sponsor’s objective. A regional launch may value relevant readership, while a service provider may pay for attended consultations. Quote these as distinct outcomes and name the evidence that can establish each one.",
+        "Track each placement and preserve the context of the offer. A homepage placement, a subscriber issue and a social post may lead to the same landing page, but they reach different audiences at different times.",
+        "Report totals with their definitions and limitations. A sponsor should be able to compare contracted placements with delivered placements and link verified customer actions to supporting records without receiving private reader data."
+      ],
+      "service": "Sovereign Empire",
+      "cta": {
+        "label": "Review the retained multi-site offering",
+        "href": "/solutions#web-empire"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "which-decisions-should-a-business-ai-agent-make",
+      "title": "Which decisions should a business AI agent make?",
+      "description": "Set decision limits around reversibility, cost and the information available.",
+      "date": "2026-12-01",
+      "tags": [
+        "AI agent for business",
+        "AI decision automation"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ecosystem-hero.png",
+      "imageAlt": "A visual map of connected business applications.",
+      "paragraphs": [
+        "Begin with decisions the team can reverse cheaply, such as prioritizing approved tasks or preparing a weekly summary. List the decisions that spend money, contact a customer or change a contractual promise separately.",
+        "For each action, decide who authorizes it, the limit under which it may repeat and what happens when information is missing. An assistant unsure which client owns a record should be able to stop and ask.",
+        "Review a small sample of actual recommendations against the original inputs. Log who accepted, corrected or declined each one. That record shows whether a broader mandate is justified."
+      ],
+      "service": "AI CEO",
+      "cta": {
+        "label": "Explore the AI CEO service",
+        "href": "/solutions#ai-ceo"
+      },
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ]
+    },
+    {
+      "slug": "what-does-an-ai-management-pilot-need-to-prove",
+      "title": "What does an AI management pilot need to prove?",
+      "description": "Measure the cost of a completed job, including oversight and exceptions.",
+      "date": "2026-12-01",
+      "tags": [
+        "AI agent pilot",
+        "Automation ROI"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ecosystem-hero.png",
+      "imageAlt": "A visual map of connected business applications.",
+      "paragraphs": [
+        "Choose a single recurring decision such as sorting incoming opportunities by service area. Record the current handling time, error rate and ordinary weekly volume before introducing the pilot.",
+        "Give the agent representative cases, including ambiguous requests. Have a reviewer score the output against criteria agreed in advance. A faster decision is only useful when the customer still goes to the right team.",
+        "Report the full cost per accepted result: software usage, review, corrections and monitoring. Keep a rollback option and identify the owner who can suspend the workflow when its environment changes."
+      ],
+      "service": "AI CEO",
+      "cta": {
+        "label": "Explore the AI CEO service",
+        "href": "/solutions#ai-ceo"
+      },
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ]
+    },
+    {
+      "slug": "how-do-you-keep-an-ai-operator-accountable",
+      "title": "How do you keep an AI operator accountable?",
+      "description": "Ask for a decision history that links the action to its inputs and approval.",
+      "date": "2026-12-01",
+      "tags": [
+        "AI audit trail",
+        "AI governance"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ecosystem-hero.png",
+      "imageAlt": "A visual map of connected business applications.",
+      "paragraphs": [
+        "A weekly activity count cannot explain why a campaign budget changed. For material actions, retain the request, the data available at that time, the proposed decision and the person or policy that authorized it.",
+        "Choose a realistic disagreement and ask the vendor to reconstruct it. The team should be able to identify stale inputs or incomplete instructions without relying on the model to remember its own reasoning afterward.",
+        "Set review intervals proportional to the impact of the action. A draft headline and a live spend adjustment need different oversight. The NIST AI Risk Management Framework provides a vocabulary for mapping and measuring those risks."
+      ],
+      "service": "AI CEO",
+      "cta": {
+        "label": "Explore the AI CEO service",
+        "href": "/solutions#ai-ceo"
+      },
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ]
+    },
+    {
+      "slug": "when-is-a-custom-crm-worth-building",
+      "title": "When is a custom CRM worth building?",
+      "description": "Compare the cost of repeated workarounds with the cost of owning a system.",
+      "date": "2026-12-01",
+      "tags": [
+        "Custom CRM development",
+        "CRM build versus buy"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-crm.jpg",
+      "imageAlt": "A connected sales workflow spanning advertising, contact records and follow-up.",
+      "paragraphs": [
+        "Watch a salesperson move one real opportunity through the current tools. Count duplicate entry, missing history and approvals that happen outside the pipeline. An awkward field label alone rarely justifies custom software.",
+        "First test whether configuration handles the important gap. A custom build becomes easier to justify when the selling process depends on unusual relationships, strict routing or a reporting definition the existing product cannot represent.",
+        "Ask for a small working slice covering one pipeline and its handoff. Add data migration, support, upgrades and exports to the cost comparison before deciding which platform is cheaper to operate."
+      ],
+      "service": "Custom CRM Build-Out",
+      "cta": {
+        "label": "Review a custom CRM build",
+        "href": "/solutions#crm"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "how-do-you-migrate-crm-contacts-without-losing-history",
+      "title": "How do you migrate CRM contacts without losing history?",
+      "description": "Keep customer identity separate from individual opportunities and activity records.",
+      "date": "2026-12-01",
+      "tags": [
+        "CRM data migration",
+        "Duplicate contacts"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-crm.jpg",
+      "imageAlt": "A connected sales workflow spanning advertising, contact records and follow-up.",
+      "paragraphs": [
+        "Inventory what must survive: people, accounts, open deals, notes, original timestamps and permissions. A CSV containing only names and emails cannot reconstruct years of customer activity.",
+        "Map representative records before moving the full database. Include a person with two deals, a company with several contacts and a record shared by two teams. Decide in advance which values take priority when sources disagree.",
+        "Reconcile counts and inspect linked histories with actual users after the trial. Preserve a recoverable source export, then plan a cutover window that accounts for new inquiries arriving while the migration runs."
+      ],
+      "service": "Custom CRM Build-Out",
+      "cta": {
+        "label": "Review a custom CRM build",
+        "href": "/solutions#crm"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "which-crm-reports-should-a-small-sales-team-build-first",
+      "title": "Which CRM reports should a small sales team build first?",
+      "description": "Start with the report that changes the next sales decision.",
+      "date": "2026-12-01",
+      "tags": [
+        "Sales pipeline dashboard",
+        "CRM reporting"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-crm.jpg",
+      "imageAlt": "A connected sales workflow spanning advertising, contact records and follow-up.",
+      "paragraphs": [
+        "A pipeline total tells an owner little when the stages mean different things to different reps. Define the entry and exit conditions for a qualified opportunity, a proposal and a won deal before building charts.",
+        "Use one operational view for unassigned leads or overdue follow-ups, and one management view for movement between stages. Add dates so the team can distinguish new pipeline from an opportunity that has stalled for weeks.",
+        "Check each metric against a handful of underlying deals. If a manager cannot explain why a particular deal appears, repair the definition before using the report to set targets or compensation."
+      ],
+      "service": "Custom CRM Build-Out",
+      "cta": {
+        "label": "Review a custom CRM build",
+        "href": "/solutions#crm"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "what-should-a-managed-newsletter-service-include",
+      "title": "What should a managed newsletter service include?",
+      "description": "Specify who researches, approves, publishes and corrects each issue.",
+      "date": "2026-12-01",
+      "tags": [
+        "Managed newsletter service",
+        "Newsletter production"
+      ],
+      "image": "/newsletter/interlinked-og-background.png",
+      "imageAlt": "Artwork used for the Interlinked publication.",
+      "paragraphs": [
+        "Start with an editorial promise narrow enough to keep. A weekly summary for independent retailers requires different sources, timing and examples from a technical update for engineers.",
+        "Map the production chain from source selection through editorial review, subscriber preferences, web publication and delivery reporting. Separate approval to publish an article from permission to send a message to a list.",
+        "Ask for a sample issue and a correction drill. The provider should show how a factual error is corrected on the website, which readers already received the original and who decides whether a follow-up is warranted."
+      ],
+      "service": "Hyper-Advanced Agentic Newsletter",
+      "cta": {
+        "label": "Explore managed newsletter publishing",
+        "href": "/solutions#newsletter"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "how-can-an-ai-assisted-newsletter-stay-credible",
+      "title": "How can an AI-assisted newsletter stay credible?",
+      "description": "Keep each verifiable claim tied to evidence an editor can inspect.",
+      "date": "2026-12-01",
+      "tags": [
+        "AI newsletter writing",
+        "Editorial fact checking"
+      ],
+      "image": "/newsletter/interlinked-og-background.png",
+      "imageAlt": "Artwork used for the Interlinked publication.",
+      "paragraphs": [
+        "Before drafting, collect the original announcement, report or dataset and record when it was checked. A summary copied from another publication may omit the conditions that make a claim true.",
+        "Ask the editor to distinguish what the source observed, what the writer infers and what the reader could do next. A vendor announcement about a pilot is not evidence that a product is available to every customer.",
+        "Inspect a finished issue with the source open. Check dates, named entities, links and limitations. Keep the correction and approval history so the next editor can see why a statement was included."
+      ],
+      "service": "Hyper-Advanced Agentic Newsletter",
+      "cta": {
+        "label": "Explore managed newsletter publishing",
+        "href": "/solutions#newsletter"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "which-newsletter-metrics-show-commercial-value",
+      "title": "Which newsletter metrics show commercial value?",
+      "description": "Follow a reader’s useful next action without confusing opens with revenue.",
+      "date": "2026-12-01",
+      "tags": [
+        "Newsletter analytics",
+        "Email conversion tracking"
+      ],
+      "image": "/newsletter/interlinked-og-background.png",
+      "imageAlt": "Artwork used for the Interlinked publication.",
+      "paragraphs": [
+        "Choose a result that matches the publication. A research newsletter may aim for renewals, while a service business may want readers to request a consultation. Define that action before comparing subject lines.",
+        "Use deliveries, clicks and eligible downstream conversions as different stages. Check unsubscribe and complaint trends as the list grows. An increase in sends can raise total clicks while the audience’s response per issue declines.",
+        "Compare issues sent to similar audiences and allow time for the sales cycle. When a booking cannot be attributed reliably, report it as unknown rather than assigning every same-day sale to the newsletter."
+      ],
+      "service": "Hyper-Advanced Agentic Newsletter",
+      "cta": {
+        "label": "Explore managed newsletter publishing",
+        "href": "/solutions#newsletter"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "should-a-customer-receive-an-email-or-a-text",
+      "title": "Should a customer receive an email or a text?",
+      "description": "Match the message to its purpose, urgency and the contact preference on record.",
+      "date": "2026-12-01",
+      "tags": [
+        "Email versus SMS marketing",
+        "Lifecycle messages"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-crm.jpg",
+      "imageAlt": "A connected sales workflow spanning advertising, contact records and follow-up.",
+      "paragraphs": [
+        "A customer waiting for a requested appointment update has a different expectation from someone receiving a monthly promotion. Define the message purpose and the permission that supports that channel before choosing the delivery time.",
+        "Reserve short, time-sensitive notices for situations where the recipient expects them. Use email when the reader needs a receipt, detailed instructions or a durable reference. Give each channel its own preference handling.",
+        "Test with a contact who opts out of promotional texts but still expects a requested receipt. Staff should be able to explain why each message was eligible, who approved the copy and how a preference change is applied."
+      ],
+      "service": "Email & SMS Marketing",
+      "cta": {
+        "label": "Explore lifecycle email and SMS",
+        "href": "/solutions#email-sms"
+      },
+      "sources": [
+        "https://support.google.com/mail/answer/81126"
+      ]
+    },
+    {
+      "slug": "why-do-legitimate-marketing-emails-land-in-spam",
+      "title": "Why do legitimate marketing emails land in spam?",
+      "description": "Check identity, recipient expectations and complaint patterns together.",
+      "date": "2026-12-01",
+      "tags": [
+        "Email deliverability",
+        "Sender authentication"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-crm.jpg",
+      "imageAlt": "A connected sales workflow spanning advertising, contact records and follow-up.",
+      "paragraphs": [
+        "Begin with the sending domain and the authentication results seen by the recipient. Gmail’s sender guidance covers authentication, alignment and requirements that depend on sender volume. A message accepted by an email provider may still be filtered by the mailbox.",
+        "Review where addresses came from and how recently recipients requested the content. Sending a sudden promotion to an old list can create complaints even when the technical setup is correct.",
+        "Segment the investigation by domain and campaign. Examine bounces, complaints, unsubscribes and representative delivery headers before changing several settings at once. The goal is expected, wanted mail reaching the intended recipient."
+      ],
+      "service": "Email & SMS Marketing",
+      "cta": {
+        "label": "Explore lifecycle email and SMS",
+        "href": "/solutions#email-sms"
+      },
+      "sources": [
+        "https://support.google.com/mail/answer/81126"
+      ]
+    },
+    {
+      "slug": "how-do-you-prevent-duplicate-lifecycle-messages",
+      "title": "How do you prevent duplicate lifecycle messages?",
+      "description": "Give each customer event a stable identity and keep the outcome of delivery.",
+      "date": "2026-12-01",
+      "tags": [
+        "Lifecycle email automation",
+        "Duplicate SMS"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-crm.jpg",
+      "imageAlt": "A connected sales workflow spanning advertising, contact records and follow-up.",
+      "paragraphs": [
+        "A booking confirmation should correspond to a single confirmed booking. When a provider retries the same event, the automation needs a way to recognize that it has already handled it.",
+        "Draw the retry path before launching a campaign. Record the event, intended recipient, message type and provider result. A temporary failure should be visible for retry, while an accepted message should not start a second sequence.",
+        "Test a repeat customer with a second real purchase as well as a duplicate notification for the first purchase. One should receive a new confirmation and the other should not. Also check that preferences apply at send time."
+      ],
+      "service": "Email & SMS Marketing",
+      "cta": {
+        "label": "Explore lifecycle email and SMS",
+        "href": "/solutions#email-sms"
+      },
+      "sources": [
+        "https://support.google.com/mail/answer/81126"
+      ]
+    },
+    {
+      "slug": "what-should-a-social-media-automation-agency-automate",
+      "title": "What should a social media automation agency automate?",
+      "description": "Separate repeatable publishing jobs from replies that need personal judgment.",
+      "date": "2026-12-01",
+      "tags": [
+        "Social media automation agency",
+        "Content approval"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-campaign.jpg",
+      "imageAlt": "Campaign artwork showing creative and audience signals.",
+      "paragraphs": [
+        "Scheduling an approved post is a predictable task. Answering a public complaint about a failed delivery requires access to the right account and a person authorized to resolve it.",
+        "List which brand assets, claims and publication windows are approved. Define the topics that pause automation, the person who handles them and how quickly the agency flags a sensitive response.",
+        "Request a demonstration spanning two channels and a last-minute correction. It should show exactly where the change was applied and whether a scheduled copy still needs attention elsewhere."
+      ],
+      "service": "Social Media Automation",
+      "cta": {
+        "label": "Review managed social automation",
+        "href": "/solutions#social"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "how-do-you-approve-social-posts-for-several-locations",
+      "title": "How do you approve social posts for several locations?",
+      "description": "Let local teams confirm facts while keeping brand review manageable.",
+      "date": "2026-12-01",
+      "tags": [
+        "Multi location social media",
+        "Social media approval"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-campaign.jpg",
+      "imageAlt": "Campaign artwork showing creative and audience signals.",
+      "paragraphs": [
+        "Identify which details can vary by location. Opening times, event capacity and local inventory are risky places to reuse a national post without verification.",
+        "Give each location a named reviewer and a deadline. Keep a dated copy of the approved caption, artwork and destination for each platform so an edit in one place is visible to the publisher.",
+        "Practice withdrawing a time-sensitive offer. Confirm that scheduled posts are removed, already-published placements can be identified and customers reach current information if they follow an old link."
+      ],
+      "service": "Social Media Automation",
+      "cta": {
+        "label": "Review managed social automation",
+        "href": "/solutions#social"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "which-social-media-reports-justify-a-retainer",
+      "title": "Which social media reports justify a retainer?",
+      "description": "Measure the audience and the actions the business hired the team to reach.",
+      "date": "2026-12-01",
+      "tags": [
+        "Social media reporting",
+        "Social media retainer"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-campaign.jpg",
+      "imageAlt": "Campaign artwork showing creative and audience signals.",
+      "paragraphs": [
+        "A restaurant promoting reservations and a studio building interest in a release need different reports. Agree on the intended audience, primary action and evaluation period at the start of the retainer.",
+        "Report the relationship between posts, meaningful interactions and trackable downstream activity. A popular post shown mostly outside the service area may serve awareness but contribute little to local bookings.",
+        "Compare the agency’s editorial decisions with the outcome. Ask which topic was repeated or dropped, why that decision followed from the data, and how the next month will test the explanation."
+      ],
+      "service": "Social Media Automation",
+      "cta": {
+        "label": "Review managed social automation",
+        "href": "/solutions#social"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "what-should-a-managed-security-contract-cover",
+      "title": "What should a managed security contract cover?",
+      "description": "List the assets, responsibilities and response hours that the provider actually covers.",
+      "date": "2026-12-01",
+      "tags": [
+        "Managed cybersecurity services",
+        "Security monitoring"
+      ],
+      "image": "/service/meta-ai-advertising/legacy-vault.jpg",
+      "imageAlt": "A protected digital vault representing controlled access to business records.",
+      "paragraphs": [
+        "Inventory the systems your business depends on, including identity accounts, devices, customer-facing sites and backups. A monitoring agreement for cloud hosting may leave employee laptops or third-party business applications outside its scope.",
+        "Ask who reviews alerts, who may isolate an affected system and who contacts the business after hours. The agreement should distinguish acknowledgement, investigation and recovery rather than promising one vague response time.",
+        "Request a sample incident report and a tabletop exercise using a fictional business interruption. A provider should be able to demonstrate communication, ownership and follow-up without using your customers’ information."
+      ],
+      "service": "Cybersecurity Services",
+      "cta": {
+        "label": "Review managed security coverage",
+        "href": "/solutions#cybersecurity"
+      },
+      "sources": [
+        "https://www.cisa.gov/cyber-guidance-small-businesses"
+      ]
+    },
+    {
+      "slug": "how-do-you-know-a-backup-can-restore-the-business",
+      "title": "How do you know a backup can restore the business?",
+      "description": "Test a recovery against the files, software and people needed for one essential process.",
+      "date": "2026-12-01",
+      "tags": [
+        "Backup restore testing",
+        "Business recovery"
+      ],
+      "image": "/service/meta-ai-advertising/legacy-vault.jpg",
+      "imageAlt": "A protected digital vault representing controlled access to business records.",
+      "paragraphs": [
+        "A successful backup job shows that data was copied. It does not tell you whether the team can open an order, recover an invoice or restore a working service within the time the business can tolerate.",
+        "Choose a representative process and restore a permitted sample into an isolated environment. Check data age, record relationships and the ability of an authorized user to perform the ordinary task.",
+        "Keep the recovery time, missing dependencies and responsible owner in the report. A small business may gain more from correcting a missing account-recovery procedure than from buying additional storage."
+      ],
+      "service": "Cybersecurity Services",
+      "cta": {
+        "label": "Review managed security coverage",
+        "href": "/solutions#cybersecurity"
+      },
+      "sources": [
+        "https://www.cisa.gov/cyber-guidance-small-businesses"
+      ]
+    },
+    {
+      "slug": "which-security-improvements-should-a-small-business-fund-first",
+      "title": "Which security improvements should a small business fund first?",
+      "description": "Prioritize common failures by what the business would lose and how quickly it could recover.",
+      "date": "2026-12-01",
+      "tags": [
+        "Small business cybersecurity",
+        "Security baseline"
+      ],
+      "image": "/service/meta-ai-advertising/legacy-vault.jpg",
+      "imageAlt": "A protected digital vault representing controlled access to business records.",
+      "paragraphs": [
+        "Start with the accounts that control email, payments, domains and customer information. Identify who owns each account, whether strong authentication is enabled and how access is removed when a person leaves.",
+        "Look next at routine updates, tested backups and the staff member responsible for reporting a suspicious event. Expensive monitoring adds little if an ordinary alert reaches an unattended inbox.",
+        "Build a short, dated improvement list with an owner and a test for each item. CISA’s small-business guidance is a starting point for discussing practical controls with a provider and documenting progress."
+      ],
+      "service": "Cybersecurity Services",
+      "cta": {
+        "label": "Review managed security coverage",
+        "href": "/solutions#cybersecurity"
+      },
+      "sources": [
+        "https://www.cisa.gov/cyber-guidance-small-businesses"
+      ]
+    },
+    {
+      "slug": "what-counts-as-a-qualified-outbound-appointment",
+      "title": "What counts as a qualified outbound appointment?",
+      "description": "Define the buyer, need and meeting outcome before paying for appointment volume.",
+      "date": "2026-12-01",
+      "tags": [
+        "B2B appointment setting",
+        "Qualified leads"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-crm.jpg",
+      "imageAlt": "A connected sales workflow spanning advertising, contact records and follow-up.",
+      "paragraphs": [
+        "An appointment is valuable when the person can plausibly buy or influence the service and understands why the meeting was requested. A full calendar can still produce little revenue if the agency targets the wrong role.",
+        "Write down geography, account size, relevant trigger and disqualifying conditions. Agree how reschedules, no-shows, competitors and existing opportunities count toward the commercial agreement.",
+        "Review a sample of appointments against CRM outcomes each month. Separate meetings booked from meetings held and from opportunities accepted by sales. Those distinctions make it possible to improve the targeting instead of merely increasing outreach."
+      ],
+      "service": "Lead Generation / Autonomous Outbound",
+      "cta": {
+        "label": "Explore managed lead generation",
+        "href": "/solutions#lead-gen"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "how-do-you-evaluate-a-lead-generation-list",
+      "title": "How do you evaluate a lead generation list?",
+      "description": "Check whether each record can support a relevant and appropriate conversation.",
+      "date": "2026-12-01",
+      "tags": [
+        "Lead generation list quality",
+        "B2B prospecting"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-crm.jpg",
+      "imageAlt": "A connected sales workflow spanning advertising, contact records and follow-up.",
+      "paragraphs": [
+        "Define the accounts you can genuinely serve and why the decision-maker would care about your offer. Job title alone is a weak substitute for a current business need.",
+        "Inspect a sample before committing to volume. Check the company, role, source date, relevance and the provider’s process for corrections and opt-outs. Keep existing customers and previous objections visible to the team.",
+        "Measure downstream acceptance rather than the number of rows delivered. A smaller list that sales can validate and use often requires less research and creates fewer unwanted conversations."
+      ],
+      "service": "Lead Generation / Autonomous Outbound",
+      "cta": {
+        "label": "Explore managed lead generation",
+        "href": "/solutions#lead-gen"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "how-should-outbound-replies-reach-the-sales-team",
+      "title": "How should outbound replies reach the sales team?",
+      "description": "Design for objections and opt-outs as well as positive responses.",
+      "date": "2026-12-01",
+      "tags": [
+        "Outbound lead routing",
+        "Sales handoff"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-crm.jpg",
+      "imageAlt": "A connected sales workflow spanning advertising, contact records and follow-up.",
+      "paragraphs": [
+        "An interested prospect, a wrong-contact reply and a request to stop are different outcomes. If the system treats every response as interest, the sales queue becomes noisy and recipients can receive unwanted follow-ups.",
+        "Set a named owner and time window for positive replies. Give negative responses and contact preferences their own handling path so a later import does not restart the same conversation.",
+        "Walk through sample replies with the agency before launch. Confirm each outcome is recorded in the CRM and that a salesperson can see what was offered before joining a discussion."
+      ],
+      "service": "Lead Generation / Autonomous Outbound",
+      "cta": {
+        "label": "Explore managed lead generation",
+        "href": "/solutions#lead-gen"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "what-should-an-ai-receptionist-do-after-hours",
+      "title": "What should an AI receptionist do after hours?",
+      "description": "Choose which requests it can finish and which need an on-call person.",
+      "date": "2026-12-01",
+      "tags": [
+        "AI receptionist for small business",
+        "After hours answering"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-api.jpg",
+      "imageAlt": "A service integration visual showing data moving between systems.",
+      "paragraphs": [
+        "Make a list of the calls you receive after closing. Requests for opening times or a callback can usually follow simple rules; urgent complaints, sensitive disclosures and exceptions require different handling.",
+        "Give the receptionist a current source for hours, services and availability. Decide what it should say when a caller asks for something outside that information and what the human team receives for follow-up.",
+        "Test with a closed holiday, a fully booked day and a caller who asks to speak to a person. The caller should know whether an appointment was actually reserved or a request was merely recorded."
+      ],
+      "service": "AI Chatbot + Voice Agent",
+      "cta": {
+        "label": "Explore chat and voice agents",
+        "href": "/solutions#chatbot-voice"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "can-a-voice-agent-book-appointments-accurately",
+      "title": "Can a voice agent book appointments accurately?",
+      "description": "Test calendar conflicts, time zones and confirmation before giving it booking authority.",
+      "date": "2026-12-01",
+      "tags": [
+        "AI appointment booking",
+        "Voice agent calendar"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-api.jpg",
+      "imageAlt": "A service integration visual showing data moving between systems.",
+      "paragraphs": [
+        "Ask which calendar has final authority and when a displayed time becomes reserved. Two callers can request the same appointment, so an initial availability check alone cannot guarantee the slot.",
+        "Have the agent repeat the date, time zone and service before confirmation. A customer requesting an estimate and one booking a repair may need different durations, staff or locations.",
+        "Test concurrent requests and a failed calendar write. Only a confirmed reservation should generate a booking confirmation. The alternative should be a clear explanation and a route to available times or staff assistance."
+      ],
+      "service": "AI Chatbot + Voice Agent",
+      "cta": {
+        "label": "Explore chat and voice agents",
+        "href": "/solutions#chatbot-voice"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "how-do-you-judge-a-customer-service-chatbot",
+      "title": "How do you judge a customer service chatbot?",
+      "description": "Measure whether the customer completes the task and can reach a person when needed.",
+      "date": "2026-12-01",
+      "tags": [
+        "Customer service chatbot evaluation",
+        "Human handoff"
+      ],
+      "image": "/service/meta-ai-advertising/meta-ai-api.jpg",
+      "imageAlt": "A service integration visual showing data moving between systems.",
+      "paragraphs": [
+        "Build a test set from real categories of questions, using fictional customer details. Include easy questions, outdated policies, ambiguous requests and requests the bot has no authority to handle.",
+        "Score factual accuracy, task completion and quality of handoff separately. A chatbot can answer in a friendly tone while quoting an expired policy or failing to pass context to the employee who takes over.",
+        "Check performance after a policy change. Ask the same question before and after updating the approved source, then inspect which answer and version appeared in the conversation record."
+      ],
+      "service": "AI Chatbot + Voice Agent",
+      "cta": {
+        "label": "Explore chat and voice agents",
+        "href": "/solutions#chatbot-voice"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "which-metrics-belong-on-an-owner-dashboard",
+      "title": "Which metrics belong on an owner dashboard?",
+      "description": "Include measures that lead to a named decision and a person who can act.",
+      "date": "2026-12-01",
+      "tags": [
+        "Executive dashboard metrics",
+        "KPI dashboard"
+      ],
+      "image": "/images/leverage-system.jpg",
+      "imageAlt": "Business systems diagram illustrating the flow of activity across teams.",
+      "paragraphs": [
+        "Start with three questions the owner asks repeatedly, such as whether qualified demand is growing, whether delivery capacity can keep up and whether collections are on schedule.",
+        "For each metric, specify the source, calculation, time zone and update frequency. Revenue booked, invoiced and collected are different measures and can send the owner in opposite directions.",
+        "Show the operational action next to the exception. If response time rises in one region, the owner should be able to identify the queue and the person responsible for reviewing it without opening five other reports."
+      ],
+      "service": "Analytics & Telemetry Dashboard",
+      "cta": {
+        "label": "Explore analytics dashboards",
+        "href": "/solutions#analytics"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "why-do-analytics-and-crm-conversion-counts-disagree",
+      "title": "Why do analytics and CRM conversion counts disagree?",
+      "description": "Reconcile the definitions and time windows before changing tracking.",
+      "date": "2026-12-01",
+      "tags": [
+        "CRM attribution",
+        "Conversion discrepancy"
+      ],
+      "image": "/images/leverage-system.jpg",
+      "imageAlt": "Business systems diagram illustrating the flow of activity across teams.",
+      "paragraphs": [
+        "A website may count the moment a form is submitted while the CRM counts a qualified opportunity after a sales review. Both figures can be correct even when they differ substantially.",
+        "Select a small set of permitted test records and trace each one through the systems. Check event time, currency if applicable, duplicate handling and whether multiple inquiries are linked to one customer.",
+        "Document the expected differences and investigate the unexplained remainder. Keep each stage visible in the dashboard so a low qualification rate is not misdiagnosed as missing analytics."
+      ],
+      "service": "Analytics & Telemetry Dashboard",
+      "cta": {
+        "label": "Explore analytics dashboards",
+        "href": "/solutions#analytics"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "when-does-a-dashboard-need-real-time-data",
+      "title": "When does a dashboard need real-time data?",
+      "description": "Set its refresh interval according to the decision that becomes more expensive when delayed.",
+      "date": "2026-12-01",
+      "tags": [
+        "Real time analytics dashboard",
+        "Data freshness"
+      ],
+      "image": "/images/leverage-system.jpg",
+      "imageAlt": "Business systems diagram illustrating the flow of activity across teams.",
+      "paragraphs": [
+        "An unassigned incoming call may need immediate action. A quarterly account review rarely benefits from updates arriving every second. Ask what changes if the number is ten minutes or one day old.",
+        "Show the last successful update and the interval users should expect. A stale value that looks current can be worse than an explicit delay, particularly when staff are allocating capacity.",
+        "Test the report when one source stops updating. A clear partial-data state allows the business to continue using unaffected measures and alerts the right person to restore the missing feed."
+      ],
+      "service": "Analytics & Telemetry Dashboard",
+      "cta": {
+        "label": "Explore analytics dashboards",
+        "href": "/solutions#analytics"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "what-is-included-in-a-website-maintenance-retainer",
+      "title": "What is included in a website maintenance retainer?",
+      "description": "Separate platform uptime, software maintenance and the changes you expect each month.",
+      "date": "2026-12-01",
+      "tags": [
+        "Website maintenance retainer",
+        "Managed hosting"
+      ],
+      "image": "/service/meta-ai-advertising/legacy-vault.jpg",
+      "imageAlt": "A protected digital vault representing controlled access to business records.",
+      "paragraphs": [
+        "List the tasks your team currently performs: renewing domains, updating packages, editing opening hours, resolving form errors and restoring backups. Hosting the files covers only part of that workload.",
+        "Ask which requests are included, what counts as a new project and who responds outside business hours. A promised response time should say whether it means acknowledgement, diagnosis or restoration.",
+        "Request a sample monthly report showing completed work, outstanding risks and the next scheduled recovery test. Keep owner access to the domain, repository and billing accounts documented from the start."
+      ],
+      "service": "Hosting + Maintenance Retainer",
+      "cta": {
+        "label": "Compare hosting and maintenance coverage",
+        "href": "/solutions#hosting"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "how-should-a-hosting-provider-monitor-a-booking-site",
+      "title": "How should a hosting provider monitor a booking site?",
+      "description": "Check the customer’s critical path as well as the homepage.",
+      "date": "2026-12-01",
+      "tags": [
+        "Website uptime monitoring",
+        "Booking availability"
+      ],
+      "image": "/service/meta-ai-advertising/legacy-vault.jpg",
+      "imageAlt": "A protected digital vault representing controlled access to business records.",
+      "paragraphs": [
+        "A homepage can return a successful response while its appointment calendar is unavailable. Identify the few functions whose failure would cause a customer to leave or staff to miss revenue.",
+        "Agree on read-only checks for essential dependencies and permitted synthetic checks for the full booking path. Keep test records and messages clearly separated from genuine customers.",
+        "When a dependency fails, monitor both the customer-facing explanation and the internal alert. Report how long the function was unavailable and whose team restored it, rather than reporting only the uptime of the web server."
+      ],
+      "service": "Hosting + Maintenance Retainer",
+      "cta": {
+        "label": "Compare hosting and maintenance coverage",
+        "href": "/solutions#hosting"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    },
+    {
+      "slug": "who-owns-your-website-when-a-maintenance-contract-ends",
+      "title": "Who owns your website when a maintenance contract ends?",
+      "description": "Verify transfer rights and the practical ability to operate after handoff.",
+      "date": "2026-12-01",
+      "tags": [
+        "Website ownership transfer",
+        "Hosting migration"
+      ],
+      "image": "/service/meta-ai-advertising/legacy-vault.jpg",
+      "imageAlt": "A protected digital vault representing controlled access to business records.",
+      "paragraphs": [
+        "Ask who controls the domain registration, DNS, hosting project, source repository, media and business data. Each can sit in a different account even when one agency manages all of them.",
+        "Request a handoff inventory including renewal dates, required third-party services and the process for transferring billing. Sensitive credentials belong in an approved credential manager, separate from the public documentation.",
+        "Run a small handoff exercise before the contract ends. An authorized replacement should be able to retrieve the code, locate a current backup and identify the steps for publishing an ordinary content correction."
+      ],
+      "service": "Hosting + Maintenance Retainer",
+      "cta": {
+        "label": "Compare hosting and maintenance coverage",
+        "href": "/solutions#hosting"
+      },
+      "sources": [
+        "https://omnileadsagi.com/solutions"
+      ]
+    }
+  ]
+}
